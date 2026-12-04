@@ -1,2 +1,2 @@
-👉<a href="https://jiidu.github.io/games/">Play my open source games</a>
+👉<a href="https://jiidu.github.io/games/">Play my free browser games</a>
 
