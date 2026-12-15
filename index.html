@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jiidu Games – Free Browser Games</title>
-<meta name="description" content="Free browser games by Jiidu: learn species in LibreWild, race in Sisu Rally, dig in Arkeol and play LokiChess. No install, just play in your browser.">
+<meta name="description" content="Free browser games by Jiidu: race in Sisu Rally, learn species in LibreWild, dig in Arkeol and play LokiChess. No install, just play in your browser.">
 <link rel="canonical" href="https://jiidu.github.io/games/">
 <meta name="theme-color" content="#08080b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jiidu Games">
 <meta property="og:title" content="Jiidu Games – Free Browser Games">
-<meta property="og:description" content="Free browser games by Jiidu: learn species in LibreWild, race in Sisu Rally, dig in Arkeol and play LokiChess. No install, just play in your browser.">
+<meta property="og:description" content="Free browser games by Jiidu: race in Sisu Rally, learn species in LibreWild, dig in Arkeol and play LokiChess. No install, just play in your browser.">
 <meta property="og:url" content="https://jiidu.github.io/games/">
 <meta property="og:image" content="https://jiidu.github.io/games/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   "@type": "WebSite",
   "name": "Jiidu Games",
   "url": "https://jiidu.github.io/games/",
-  "description": "Free browser games by Jiidu: learn species in LibreWild, race in Sisu Rally, dig in Arkeol and play LokiChess. No install, just play in your browser.",
+  "description": "Free browser games by Jiidu: race in Sisu Rally, learn species in LibreWild, dig in Arkeol and play LokiChess. No install, just play in your browser.",
   "inLanguage": "en",
   "author": {
     "@type": "Person",
@@ -274,6 +274,20 @@ footer {
     <!-- Add a game: copy one <article> and edit it. Screenshots live in img/, 16:10. -->
     <div class="games" id="list">
       <article class="game">
+        <a class="shot" href="https://sisurally.net" target="_blank" rel="noopener" aria-label="Play Sisu Rally">
+          <img src="img/sisurally.webp" alt="Rally car on a snowy forest stage in Sisu Rally" width="960" height="600">
+        </a>
+        <div class="info">
+          <div class="title-row">
+            <h2>Sisu Rally</h2>
+          </div>
+          <p>Finnish gravel rally. Flat out through forest stages, sideways through the corners. Sisu required.</p>
+          <div class="row">
+            <a class="play" href="https://sisurally.net" target="_blank" rel="noopener" aria-label="Play Sisu Rally">./play</a>
+          </div>
+        </div>
+      </article>
+      <article class="game">
         <a class="shot" href="https://librewild.org" target="_blank" rel="noopener" aria-label="Play LibreWild">
           <img src="img/librewild.webp" alt="LibreWild quiz question with a photo of a moose and four species to choose from" width="960" height="600">
         </a>
@@ -290,22 +304,8 @@ footer {
         </div>
       </article>
       <article class="game">
-        <a class="shot" href="https://sisurally.net" target="_blank" rel="noopener" aria-label="Play Sisu Rally">
-          <img src="img/sisurally.webp" alt="Rally car on a snowy forest stage in Sisu Rally" width="960" height="600">
-        </a>
-        <div class="info">
-          <div class="title-row">
-            <h2>Sisu Rally</h2>
-          </div>
-          <p>Finnish gravel rally. Flat out through forest stages, sideways through the corners. Sisu required.</p>
-          <div class="row">
-            <a class="play" href="https://sisurally.net" target="_blank" rel="noopener" aria-label="Play Sisu Rally">./play</a>
-          </div>
-        </div>
-      </article>
-      <article class="game">
         <a class="shot" href="https://jiidu.github.io/arkeol/" target="_blank" rel="noopener" aria-label="Play Arkeol">
-          <img src="img/arkeol.webp" alt="Archaeologist at the camp next to the mine shaft in Arkeol" width="640" height="400">
+          <img src="img/arkeol.webp" alt="Archaeologist deep in a dark cave with a treasure chest and glowing mushrooms in Arkeol" width="640" height="400">
         </a>
         <div class="info">
           <div class="title-row">
@@ -337,7 +337,7 @@ footer {
   </main>
 
 </div>
-<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.0</span></footer>
+<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.1</span></footer>
 
 <script>
 document.getElementById("count").textContent = `${document.querySelectorAll(".game").length} FOUND`;
