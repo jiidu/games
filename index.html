@@ -217,6 +217,7 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 }
 .play:hover, .play:focus-visible { color: var(--ink); background: var(--term-fg); }
 .src { font-family: var(--font-term); font-size: 1.45rem; color: var(--dim); background: var(--term-bg); padding: .1rem .8rem; text-decoration: none; border: 1px solid var(--term-dim); }
+.closed { font-size: 1.2rem; line-height: 1.15; color: #8b958e; }
 .src:hover { background: var(--term-dim); color: var(--ink); }
 
 /* 88x31 badges */
@@ -284,6 +285,7 @@ footer {
           <p>Finnish gravel rally. Flat out through forest stages, sideways through the corners. Sisu required.</p>
           <div class="row">
             <a class="play" href="https://sisurally.net" target="_blank" rel="noopener" aria-label="Play Sisu Rally">./play</a>
+            <span class="closed">Not open source yet, to prevent cheating</span>
           </div>
         </div>
       </article>
@@ -337,7 +339,7 @@ footer {
   </main>
 
 </div>
-<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.1</span></footer>
+<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.2</span></footer>
 
 <script>
 document.getElementById("count").textContent = `${document.querySelectorAll(".game").length} FOUND`;
