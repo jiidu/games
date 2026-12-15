@@ -8,7 +8,7 @@ Free browser games by Jiidu, a game and software developer who values Linux, the
 
 | Game | Description | Source |
 | --- | --- | --- |
-| [Sisu Rally](https://sisurally.net) | Finnish rally through forest stages | Not open source yet, for security reasons |
+| [Sisu Rally](https://sisurally.net) | Finnish rally through forest stages | Not open source yet, to prevent cheating |
 | [LibreWild](https://librewild.org) | An open source nature quiz with real photos and recordings | [jiidu/librewild](https://github.com/jiidu/librewild) |
 | [Arkeol](https://jiidu.github.io/arkeol/) | An archaeology game inspired by Spelunky and Minecraft | [jiidu/arkeol](https://github.com/jiidu/arkeol) |
 | [LokiChess](https://lokichess.com) | Chess with a few twists, with Stockfish analysis | [jiidu/lokichess](https://github.com/jiidu/lokichess) |
