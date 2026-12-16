@@ -12,6 +12,7 @@ Free browser games by Jiidu, a game and software developer who values Linux, the
 | [LibreWild](https://librewild.org) | An open source nature quiz with real photos and recordings | [jiidu/librewild](https://github.com/jiidu/librewild) |
 | [Arkeol](https://jiidu.github.io/arkeol/) | An archaeology game inspired by Spelunky and Minecraft | [jiidu/arkeol](https://github.com/jiidu/arkeol) |
 | [LokiChess](https://lokichess.com) | Chess with a few twists, with Stockfish analysis | [jiidu/lokichess](https://github.com/jiidu/lokichess) |
+| [NetHack 4D](https://jiidu.github.io/nethack-4d/) | NetHack in 3D, on its way to real time. Early work in progress | [jiidu/nethack-4d](https://github.com/jiidu/nethack-4d) |
 
 ## About this repository
 
