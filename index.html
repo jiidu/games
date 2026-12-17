@@ -98,7 +98,17 @@ a { color: inherit; }
 
 /* Gentle motion */
 @keyframes rise { from { transform: translateY(10px); } to { transform: none; } }
-.game { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+.game {
+  /* rise in, then drift gently as if weightless; each card has its own pace */
+  animation:
+    rise .6s cubic-bezier(.2,.7,.2,1) calc(var(--i, 0) * 120ms) both,
+    drift calc(9s + var(--i, 0) * 1.7s) ease-in-out calc(var(--i, 0) * -2.3s) infinite;
+}
+@keyframes drift {
+  0%, 100% { translate: 0 0; }
+  30% { translate: 2px -6px; }
+  65% { translate: -2px -3px; }
+}
 .shot { transition: transform .2s ease, box-shadow .2s ease; }
 .game:hover .shot { transform: translateY(-5px); box-shadow: 0 0 0 3px var(--fg), 0 10px 0 -2px rgba(0,0,0,.45); }
 .play { transition: transform .12s ease, background-color .12s ease; }
@@ -355,13 +365,13 @@ footer {
   </main>
 
 </div>
-<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.4</span></footer>
+<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.5</span></footer>
 
 <script>
 document.getElementById("count").textContent = `${document.querySelectorAll(".game").length} FOUND`;
 
 /* Game cards */
-document.querySelectorAll(".game").forEach((el, i) => el.style.animationDelay = `${i * 120}ms`);
+document.querySelectorAll(".game").forEach((el, i) => el.style.setProperty("--i", i));
 
 /* Seeded random so textures look the same every visit */
 let seed = 11;
