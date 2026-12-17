@@ -6,7 +6,7 @@
 <title>Jiidu Games – Free Browser Games by JP Hakoluoto</title>
 <meta name="description" content="Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess and descend in NetHack 4D. No install, just play in your browser.">
 <link rel="canonical" href="https://jiidu.github.io/games/">
-<meta name="theme-color" content="#08080b">
+<meta name="theme-color" content="#2a140a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jiidu Games">
 <meta property="og:title" content="Jiidu Games – Free Browser Games by JP Hakoluoto">
@@ -41,9 +41,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
 <style>
-/* A 90s Linux desktop at night: starry wallpaper, one window per game, a taskbar. */
+/* A retro Linux desktop: warm brown and orange wallpaper, one window per game, a taskbar. */
 :root {
-  --desk: #08080b;
+  --desk: #2a140a;
   --win: #1c1f26; --win-hi: #4a5162; --win-lo: #050608;
   --face: #262a33;
   --fg: #e8ece9; --dim: #b4bdb6; --mute: #8b958e;
@@ -67,7 +67,7 @@ button { font: inherit; color: inherit; }
 /* bevels: raised and sunken, like every 90s widget */
 .up { border: 2px solid; border-color: var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi); }
 
-.space { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; image-rendering: pixelated; }
+.space { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 .desk { position: relative; z-index: 1; overflow: hidden; padding: 24px 16px 14px 120px; display: grid; align-content: center; grid-template-columns: minmax(0, 1fr); min-height: 0; }
 
 /* Desktop icons */
@@ -277,114 +277,75 @@ No install: open a window, press <b>./play</b>.
     <li><a href="https://github.com/jiidu" target="_blank" rel="noopener" role="menuitem">Source on GitHub</a></li>
   </ul>
   <div class="tasks" id="tasks"></div>
-  <div class="tray"><span class="v">v1.1.3</span><time id="clock"></time></div>
+  <div class="tray"><span class="v">v1.2.0</span><time id="clock"></time></div>
 </div>
 
 <script>
 document.getElementById("count").textContent = `${document.querySelectorAll(".win:not(.readme)").length} games`;
 
-/* Space: twinkling stars, and a dim ringed planet */
+/* Wallpaper: warm brown and orange in the spirit of a late-2000s Linux desktop,
+   a soft glow and a few ribbons of light that drift very slowly */
 (() => {
   const cv = document.getElementById("space"), x = cv.getContext("2d");
-  const S = 3; // css px per space pixel
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let W, H, stars = [];
-  const STAR = ["#5a5a7a", "#9a9ac0", "#d8d8ff", "#ffffff", "#ffe9a8", "#a8d8ff"];
-  const COLOR = ["#ff7ac8", "#7af0ff", "#8dff8a", "#ffb35a", "#c59bff", "#ff6b6b"];
-  let meteors = [], nextMeteor = 60;
+  let W, H, D;
+  // each ribbon: vertical position, thickness, waves, phase, speed, opacity, colour
+  const RIBBONS = [
+    { y: 0.62, th: 0.16, k: 1.1, ph: 0.4, sp: 0.06, a: 0.16, c: "255, 190, 120" },
+    { y: 0.70, th: 0.09, k: 1.6, ph: 2.1, sp: -0.05, a: 0.22, c: "255, 214, 160" },
+    { y: 0.55, th: 0.05, k: 2.0, ph: 4.0, sp: 0.08, a: 0.20, c: "255, 236, 200" },
+    { y: 0.78, th: 0.22, k: 0.8, ph: 1.0, sp: -0.03, a: 0.12, c: "230, 120, 50" },
+    { y: 0.48, th: 0.12, k: 0.9, ph: 5.2, sp: 0.04, a: 0.10, c: "255, 170, 90" }
+  ];
   function size() {
-    W = Math.ceil(innerWidth / S); H = Math.ceil(innerHeight / S);
-    cv.width = W; cv.height = H;
-    let sd = 7; const r = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
-    stars = Array.from({ length: Math.round(W * H / 900) }, () => ({
-      x: Math.floor(r() * W), y: Math.floor(r() * H),
-      c: r() < 0.12 ? COLOR[Math.floor(r() * COLOR.length)] : STAR[Math.floor(r() * STAR.length)],
-      big: r() < 0.09, ph: r() * Math.PI * 2, sp: 0.03 + r() * 0.09, deep: r() < 0.35
-    }));
+    D = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * D); cv.height = Math.round(H * D);
+    x.setTransform(D, 0, 0, D, 0, 0);
   }
-  function planet(cx, cy, R, t) {
-    // ring behind
-    ring(cx, cy, R, true);
-    for (let y = -R; y <= R; y++) for (let X = -R; X <= R; X++) {
-      const d = X * X + y * y;
-      if (d > R * R) continue;
-      const light = (-X * 0.6 - y * 0.8) / R + 0.35;
-      const band = Math.sin((y + R) * 0.55 + Math.sin(X * 0.15 + t * 0.2) * 0.6);
-      let c;
-      if (light < -0.35) c = "#1d1238";
-      else if (light < 0.05) c = band > 0.3 ? "#3a2470" : "#2d1b5a";
-      else if (light < 0.5) c = band > 0.3 ? "#6a43c4" : "#5634a6";
-      else c = band > 0.3 ? "#9c7ef0" : "#8463dc";
-      if (light > 0.85 && (X + y) % 2 === 0) c = "#c9b8ff";
-      x.fillStyle = c; x.fillRect(cx + X, cy + y, 1, 1);
-    }
-    ring(cx, cy, R, false);
-  }
-  function ring(cx, cy, R, back) {
-    const a = R * 1.85, b = R * 0.42;
-    for (let i = 0; i < 360; i++) {
-      const th = i / 360 * Math.PI * 2, s = Math.sin(th);
-      if (back ? s > 0 : s <= 0) continue;
-      for (let k = 0; k < 3; k++) {
-        const rx = Math.round(cx + Math.cos(th) * (a - k * 1.6) * 1), ry = Math.round(cy + Math.sin(th) * (b - k * 0.5) - Math.cos(th) * R * 0.18);
-        x.fillStyle = k === 1 ? "#e8dcff" : "#a48ae0";
-        x.globalAlpha = back ? 0.55 : 1;
-        x.fillRect(rx, ry, 1, 1);
-      }
-    }
-    x.globalAlpha = 1;
-  }
+  const curve = (r, X, t, off) => {
+    const u = X / W;
+    return H * (r.y + off + 0.09 * Math.sin(u * Math.PI * r.k + r.ph + t * r.sp) + 0.05 * Math.sin(u * Math.PI * r.k * 2.3 - r.ph + t * r.sp * 0.7) - 0.12 * u);
+  };
   function draw(t) {
-    x.clearRect(0, 0, W, H);
-    stars.forEach(s => {
-      // a third of the stars dip almost out of sight; the rest shimmer more softly
-      const w = 0.5 + 0.5 * Math.sin(s.ph + t * s.sp);
-      const a = s.deep ? 0.08 + 0.92 * w * w : 0.35 + 0.65 * w;
-      x.globalAlpha = a; x.fillStyle = s.c;
-      x.fillRect(s.x, s.y, 1, 1);
-      if (s.big && a > 0.8) { x.globalAlpha = a * 0.5; x.fillRect(s.x - 1, s.y, 3, 1); x.fillRect(s.x, s.y - 1, 1, 3); }
+    // base: deep brown, warming to burnt orange low on the right
+    const g = x.createLinearGradient(0, 0, W * 0.6, H * 1.1);
+    g.addColorStop(0, "#1e0f08"); g.addColorStop(0.45, "#4a2410"); g.addColorStop(0.8, "#8a3f14"); g.addColorStop(1, "#b5561c");
+    x.globalCompositeOperation = "source-over"; x.globalAlpha = 1;
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    // soft sunrise glow
+    const gx = W * (0.72 + 0.03 * Math.sin(t * 0.01)), gy = H * 0.62;
+    const glow = x.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * 0.55);
+    glow.addColorStop(0, "rgba(255, 170, 90, .35)"); glow.addColorStop(0.4, "rgba(220, 110, 40, .12)"); glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+    x.fillStyle = glow; x.fillRect(0, 0, W, H);
+    // ribbons of light, added on top
+    x.globalCompositeOperation = "lighter";
+    const step = Math.max(8, W / 120);
+    RIBBONS.forEach(r => {
+      const half = r.th * H / 2;
+      x.beginPath();
+      for (let X = 0; X <= W + step; X += step) x.lineTo(X, curve(r, X, t, 0) - half * (0.4 + 0.6 * Math.sin(X / W * Math.PI)));
+      for (let X = W + step; X >= 0; X -= step) x.lineTo(X, curve(r, X, t, 0) + half * (0.4 + 0.6 * Math.sin(X / W * Math.PI)));
+      x.closePath();
+      const f = x.createLinearGradient(0, 0, W, 0);
+      f.addColorStop(0, `rgba(${r.c}, 0)`); f.addColorStop(0.5, `rgba(${r.c}, ${r.a})`); f.addColorStop(1, `rgba(${r.c}, ${r.a * 0.3})`);
+      x.fillStyle = f; x.fill();
+      // a thin bright edge along the top of the ribbon
+      x.beginPath();
+      for (let X = 0; X <= W + step; X += step) x.lineTo(X, curve(r, X, t, 0) - half * (0.4 + 0.6 * Math.sin(X / W * Math.PI)));
+      x.strokeStyle = f; x.lineWidth = 1.5; x.globalAlpha = 0.9; x.stroke(); x.globalAlpha = 1;
     });
-    x.globalAlpha = 1;
-    const R = Math.max(8, Math.min(16, Math.round(Math.min(W, H) * 0.06)));
-    if (innerWidth >= 1100) planet(Math.round(W * 0.87), Math.round(H * 0.13), R, t);
-    /* Night shade over the planet so it stays in the background */
-    x.globalCompositeOperation = "source-atop";
-    x.fillStyle = "rgba(5, 5, 7, .5)"; x.fillRect(0, 0, W, H);
     x.globalCompositeOperation = "source-over";
-    meteors.forEach(m => {
-      // head plus a fading tail of single pixels
-      for (let i = 0; i < m.len; i++) {
-        x.globalAlpha = m.life * (1 - i / m.len) ** 1.5;
-        x.fillStyle = i < 2 ? "#ffffff" : m.c;
-        x.fillRect(Math.round(m.x - m.dx * i * 0.5), Math.round(m.y - m.dy * i * 0.5), 1, 1);
-      }
-    });
-    x.globalAlpha = 1;
+    // darken the top a little so the windows stand out
+    const v = x.createLinearGradient(0, 0, 0, H);
+    v.addColorStop(0, "rgba(10, 4, 2, .45)"); v.addColorStop(0.5, "rgba(10, 4, 2, 0)");
+    x.fillStyle = v; x.fillRect(0, 0, W, H);
   }
-  function step() {
-    if (--nextMeteor <= 0) {
-      // every few seconds a meteor streaks down at a shallow angle
-      const dir = Math.random() < 0.5 ? 1 : -1, sp = 2.5 + Math.random() * 2;
-      meteors.push({
-        x: Math.random() * W, y: Math.random() * H * 0.5,
-        dx: dir * sp, dy: sp * (0.35 + Math.random() * 0.3),
-        len: 10 + Math.floor(Math.random() * 12), life: 1, fade: 0.025 + Math.random() * 0.02,
-        c: Math.random() < 0.3 ? COLOR[Math.floor(Math.random() * COLOR.length)] : "#d8d8ff"
-      });
-      nextMeteor = 60 + Math.floor(Math.random() * 140);
-    }
-    meteors.forEach(m => { m.x += m.dx; m.y += m.dy; m.life -= m.fade; });
-    meteors = meteors.filter(m => m.life > 0);
-  }
-  size();
-  draw(0);
+  size(); draw(0);
   if (!still) {
     let last = 0, t = 0;
     (function loop(now) {
-      if (now - last > 50) {
-        t++; step();
-        draw(t); last = now;
-      }
+      if (now - last > 66) { t++; draw(t); last = now; }
       requestAnimationFrame(loop);
     })(0);
   }
