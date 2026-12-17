@@ -365,7 +365,7 @@ footer {
   </main>
 
 </div>
-<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.5</span></footer>
+<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.6</span></footer>
 
 <script>
 document.getElementById("count").textContent = `${document.querySelectorAll(".game").length} FOUND`;
@@ -421,14 +421,16 @@ const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W, H, stars = [];
   const STAR = ["#5a5a7a", "#9a9ac0", "#d8d8ff", "#ffffff", "#ffe9a8", "#a8d8ff"];
+  const COLOR = ["#ff7ac8", "#7af0ff", "#8dff8a", "#ffb35a", "#c59bff", "#ff6b6b"];
+  let meteors = [], nextMeteor = 60;
   function size() {
     W = Math.ceil(innerWidth / S); H = Math.ceil(innerHeight / S);
     cv.width = W; cv.height = H;
     let sd = 7; const r = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
     stars = Array.from({ length: Math.round(W * H / 900) }, () => ({
       x: Math.floor(r() * W), y: Math.floor(r() * H),
-      c: STAR[Math.floor(r() * STAR.length)], big: r() < 0.07,
-      ph: r() * Math.PI * 2, sp: 0.02 + r() * 0.05
+      c: r() < 0.12 ? COLOR[Math.floor(r() * COLOR.length)] : STAR[Math.floor(r() * STAR.length)],
+      big: r() < 0.09, ph: r() * Math.PI * 2, sp: 0.03 + r() * 0.09, deep: r() < 0.35
     }));
   }
   function planet(cx, cy, R, t) {
@@ -466,7 +468,9 @@ const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   function draw(t) {
     x.clearRect(0, 0, W, H);
     stars.forEach(s => {
-      const a = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(s.ph + t * s.sp));
+      // a third of the stars dip almost out of sight; the rest shimmer more softly
+      const w = 0.5 + 0.5 * Math.sin(s.ph + t * s.sp);
+      const a = s.deep ? 0.08 + 0.92 * w * w : 0.35 + 0.65 * w;
       x.globalAlpha = a; x.fillStyle = s.c;
       x.fillRect(s.x, s.y, 1, 1);
       if (s.big && a > 0.8) { x.globalAlpha = a * 0.5; x.fillRect(s.x - 1, s.y, 3, 1); x.fillRect(s.x, s.y - 1, 1, 3); }
@@ -478,6 +482,30 @@ const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     x.globalCompositeOperation = "source-atop";
     x.fillStyle = "rgba(5, 5, 7, .5)"; x.fillRect(0, 0, W, H);
     x.globalCompositeOperation = "source-over";
+    meteors.forEach(m => {
+      // head plus a fading tail of single pixels
+      for (let i = 0; i < m.len; i++) {
+        x.globalAlpha = m.life * (1 - i / m.len) ** 1.5;
+        x.fillStyle = i < 2 ? "#ffffff" : m.c;
+        x.fillRect(Math.round(m.x - m.dx * i * 0.5), Math.round(m.y - m.dy * i * 0.5), 1, 1);
+      }
+    });
+    x.globalAlpha = 1;
+  }
+  function step() {
+    if (--nextMeteor <= 0) {
+      // every few seconds a meteor streaks down at a shallow angle
+      const dir = Math.random() < 0.5 ? 1 : -1, sp = 2.5 + Math.random() * 2;
+      meteors.push({
+        x: Math.random() * W, y: Math.random() * H * 0.5,
+        dx: dir * sp, dy: sp * (0.35 + Math.random() * 0.3),
+        len: 10 + Math.floor(Math.random() * 12), life: 1, fade: 0.025 + Math.random() * 0.02,
+        c: Math.random() < 0.3 ? COLOR[Math.floor(Math.random() * COLOR.length)] : "#d8d8ff"
+      });
+      nextMeteor = 60 + Math.floor(Math.random() * 140);
+    }
+    meteors.forEach(m => { m.x += m.dx; m.y += m.dy; m.life -= m.fade; });
+    meteors = meteors.filter(m => m.life > 0);
   }
   size();
   draw(0);
@@ -485,7 +513,7 @@ const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     let last = 0, t = 0;
     (function loop(now) {
       if (now - last > 50) {
-        t++;
+        t++; step();
         draw(t); last = now;
       }
       requestAnimationFrame(loop);
@@ -494,17 +522,16 @@ const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { size(); draw(0); }, 150); });
 })();
 
-/* Logo: a penguin sitting on the window, holding a Windows 95 Paint style brush */
+/* Logo: a penguin sitting on the window, holding a Windows 95 Paint style brush.
+   It blinks, waves a flipper now and then, and dips its brush in a new colour. */
 (() => {
-  const x = document.getElementById("penguin").getContext("2d");
+  const cv = document.getElementById("penguin"), x = cv.getContext("2d");
   const COLORS = {
     k: "#23232e", h: "#3d3d4e", w: "#f2f2ea", o: "#f0a020", e: "#08080b",
-    y: "#ffff00", d: "#808000", s: "#c0c0c0", S: "#808080", g: "#4fd869", G: "#2c8a41"
+    y: "#ffff00", d: "#808000", s: "#c0c0c0", S: "#808080"
   };
-  const put = (rows, ox, oy) => rows.forEach((row, y) => [...row].forEach((c, X) => {
-    if (c !== ".") { x.fillStyle = COLORS[c]; x.fillRect(ox + X, oy + y, 1, 1); }
-  }));
-  put([
+  const PAINT = [["#4fd869", "#2c8a41"], ["#ff5fa8", "#a8306a"], ["#5fd8ff", "#2a7fa8"], ["#ffd84f", "#a8862a"], ["#b98cff", "#6a44b0"]];
+  const BODY = [
     ".....kkkkkk.....",
     "....khhkkkkk....",
     "...kkkkkkkkkk...",
@@ -522,8 +549,8 @@ const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     "...kwwwwwwwwk...",
     "..ooowwwwwwooo..",
     ".ooooo.kk.ooooo."
-  ], 0, 3);
-  put([
+  ];
+  const BRUSH = [
     "...........g",
     ".........ggg",
     "........gggG",
@@ -537,8 +564,45 @@ const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     ".yyd........",
     "yyd.........",
     "yd.........."
-  ], 14, 3);
-  put(["kkk", "kkk"], 15, 12);
+  ];
+  const set = (rows, X, y, c) => { rows[y] = rows[y].slice(0, X) + c + rows[y].slice(X + 1); };
+  const put = (rows, ox, oy, pal) => rows.forEach((row, y) => [...row].forEach((c, X) => {
+    if (c !== ".") { x.fillStyle = pal[c]; x.fillRect(ox + X, oy + y, 1, 1); }
+  }));
+  let blink = false, wave = 0, paint = 0;
+  function draw() {
+    const body = BODY.slice();
+    if (blink) { body[3] = "...kkkkkkkkkk..."; body[4] = "...kkwwkkwwkk..."; }
+    if (wave) {
+      // lift the left flipper: clear it at the side, raise it by the head
+      [11, 12, 13].forEach(y => { set(body, 0, y, "."); set(body, 1, y, "."); });
+      set(body, 2, 13, "k");
+      (wave === 1 ? [[1, 8], [0, 7], [1, 7], [0, 6]] : [[1, 8], [0, 8], [1, 9], [0, 7]]).forEach(([X, y]) => set(body, X, y, "k"));
+    }
+    x.clearRect(0, 0, cv.width, cv.height);
+    put(body, 0, 3, COLORS);
+    put(BRUSH, 14, 3, { ...COLORS, g: PAINT[paint][0], G: PAINT[paint][1] });
+    put(["kkk", "kkk"], 15, 12, COLORS);
+  }
+  draw();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const later = (ms, f) => setTimeout(f, ms);
+  (function blinks() {
+    later(2500 + Math.random() * 4000, () => {
+      blink = true; draw();
+      later(140, () => { blink = false; draw(); blinks(); });
+    });
+  })();
+  (function waves() {
+    later(9000 + Math.random() * 9000, () => {
+      let n = 0;
+      const flap = setInterval(() => {
+        wave = ++n > 6 ? 0 : (n % 2) + 1; draw();
+        if (!wave) { clearInterval(flap); waves(); }
+      }, 180);
+    });
+  })();
+  setInterval(() => { paint = (paint + 1) % PAINT.length; draw(); }, 6000);
 })();
 </script>
 </body>
