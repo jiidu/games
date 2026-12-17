@@ -128,8 +128,8 @@ h1 {
   color: var(--term-fg);
   text-shadow: 0 0 18px rgba(61, 255, 90, .2);
 }
-/* The penguin painted the title: each letter in its own colour, some still dripping */
-h1 .ltr { position: relative; display: inline-block; transition: color .8s ease; text-shadow: 0 0 16px color-mix(in srgb, currentColor 25%, transparent); }
+/* The penguin painted the title, and a little paint still runs */
+h1 .ltr { position: relative; display: inline-block; }
 .drip {
   position: absolute; top: 78%; width: .125em; height: var(--len); pointer-events: none;
   background: currentColor; transform-origin: top;
@@ -145,7 +145,6 @@ h1 .ltr { position: relative; display: inline-block; transition: color .8s ease;
   70% { transform: scale(1); opacity: 1; }
   100% { transform: translateY(2.5em) scale(.6); opacity: 0; }
 }
-h1 .cursor { background: var(--brush, var(--term-fg)); transition: background-color .8s ease; }
 h1 .cursor { width: .75em; height: .95em; margin-left: .2em; vertical-align: -.08em; }
 h1 .tld { font-size: .5em; }
 .splash {
@@ -383,7 +382,7 @@ footer {
   </main>
 
 </div>
-<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.8</span></footer>
+<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.9</span></footer>
 
 <script>
 document.getElementById("count").textContent = `${document.querySelectorAll(".game").length} FOUND`;
@@ -391,17 +390,13 @@ document.getElementById("count").textContent = `${document.querySelectorAll(".ga
 /* Game cards */
 document.querySelectorAll(".game").forEach((el, i) => el.style.setProperty("--i", i));
 
-/* Paint colours the penguin's brush cycles through, as [paint, shade] */
-const PAINT = [["#4fd869", "#2c8a41"], ["#ff5fa8", "#a8306a"], ["#5fd8ff", "#2a7fa8"]];
-
-/* Title: the penguin painted it, one colour per word, and a little paint still runs */
+/* Title: the penguin painted it in green, and a little paint still runs */
 (() => {
   const el = document.getElementById("paint");
-  const words = el.textContent.split(" ").map((w, i) => {
+  const words = el.textContent.split(" ").map(w => {
     const s = document.createElement("span");
     s.className = "ltr";
     s.textContent = w;
-    s.style.color = PAINT[i % PAINT.length][0];
     return s;
   });
   el.replaceChildren(...words.flatMap((s, i) => i ? [" ", s] : [s]));
@@ -415,12 +410,6 @@ const PAINT = [["#4fd869", "#2c8a41"], ["#ff5fa8", "#a8306a"], ["#5fd8ff", "#2a7
     d.style.setProperty("--fall", `${fall}s`);
     d.style.setProperty("--wait", `${w * .8 + .5}s`);
     words[w].append(d);
-  });
-  /* Each time the penguin dips its brush, it repaints the next word in the new colour */
-  let n = 0;
-  addEventListener("brush", e => {
-    words[n++ % words.length].style.color = e.detail;
-    document.getElementById("title").style.setProperty("--brush", e.detail);
   });
 })();
 
@@ -574,12 +563,12 @@ const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
 })();
 
 /* Logo: a penguin sitting on the window, holding a Windows 95 Paint style brush.
-   It blinks, waves a flipper now and then, and dips its brush in a new colour. */
+   It blinks and waves a flipper now and then. */
 (() => {
   const cv = document.getElementById("penguin"), x = cv.getContext("2d");
   const COLORS = {
     k: "#23232e", h: "#3d3d4e", w: "#f2f2ea", o: "#f0a020", e: "#08080b",
-    y: "#ffff00", d: "#808000", s: "#c0c0c0", S: "#808080"
+    y: "#ffff00", d: "#808000", s: "#c0c0c0", S: "#808080", g: "#4fd869", G: "#2c8a41"
   };
   const BODY = [
     ".....kkkkkk.....",
@@ -619,7 +608,7 @@ const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const put = (rows, ox, oy, pal) => rows.forEach((row, y) => [...row].forEach((c, X) => {
     if (c !== ".") { x.fillStyle = pal[c]; x.fillRect(ox + X, oy + y, 1, 1); }
   }));
-  let blink = false, wave = 0, paint = 0;
+  let blink = false, wave = 0;
   function draw() {
     const body = BODY.slice();
     if (blink) { body[3] = "...kkkkkkkkkk..."; body[4] = "...kkwwkkwwkk..."; }
@@ -631,7 +620,7 @@ const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     }
     x.clearRect(0, 0, cv.width, cv.height);
     put(body, 0, 3, COLORS);
-    put(BRUSH, 14, 3, { ...COLORS, g: PAINT[paint][0], G: PAINT[paint][1] });
+    put(BRUSH, 14, 3, COLORS);
     put(["kkk", "kkk"], 15, 12, COLORS);
   }
   draw();
@@ -652,10 +641,6 @@ const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
       }, 180);
     });
   })();
-  setInterval(() => {
-    paint = (paint + 1) % PAINT.length; draw();
-    dispatchEvent(new CustomEvent("brush", { detail: PAINT[paint][0] }));
-  }, 6000);
 })();
 </script>
 </body>
