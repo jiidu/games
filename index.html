@@ -37,7 +37,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Knewave&family=Press+Start+2P&family=VT323&display=swap">
 <style>
 /* Layout: a 1998 homepage on a block-game dirt background. A phosphor-green title, a quiet night sky, a penguin, a Linux terminal intro, stone-panel game cards, 88x31 badges. Single deliberate look in both themes. */
 :root {
@@ -120,10 +120,11 @@ header { display: grid; justify-items: center; text-align: center; padding: clam
 .title-wrap { position: relative; display: inline-block; padding: clamp(8px, 3vh, 40px) 12px 4px; }
 h1 {
   position: relative;
-  font-family: var(--font-pixel);
+  font-family: "Knewave", var(--font-pixel);
   font-weight: 400;
-  font-size: clamp(1.2rem, 5vw, 2.6rem);
-  line-height: 1.2;
+  font-size: clamp(2.2rem, 8vw, 4.6rem);
+  line-height: 1.1;
+  transform: rotate(-3deg);
   margin: 0;
   color: var(--term-fg);
   text-shadow: 0 0 18px rgba(61, 255, 90, .2);
@@ -131,12 +132,13 @@ h1 {
 /* The penguin painted the title, and a little paint still runs */
 h1 .ltr { position: relative; display: inline-block; }
 .drip {
-  position: absolute; top: 78%; width: .125em; height: var(--len); pointer-events: none;
-  background: currentColor;
+  position: absolute; top: var(--top, 70%); width: .07em; height: var(--len); pointer-events: none;
+  background: currentColor; border-radius: 0 0 .05em .05em;
   animation: ooze var(--fall) ease-in-out var(--wait) infinite;
 }
 .drip::after {
-  content: ""; position: absolute; left: -.0625em; top: 100%; width: .25em; height: .25em; background: currentColor; transform-origin: top;
+  content: ""; position: absolute; left: -.035em; top: 92%; width: .14em; height: .17em; background: currentColor; transform-origin: top;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
   animation: drop var(--fall) ease-in var(--wait) infinite;
 }
 /* The run creeps down while a drop swells at its tip; the drop falls and the run pulls back */
@@ -150,7 +152,6 @@ h1 .ltr { position: relative; display: inline-block; }
   74% { transform: scale(1); opacity: 1; }
   100% { transform: translateY(3em) scale(.7); opacity: 0; }
 }
-h1 .cursor { width: .75em; height: .95em; margin-left: .2em; vertical-align: -.08em; }
 h1 .tld { font-size: .5em; }
 .splash {
   font-family: var(--font-pixel);
@@ -190,8 +191,6 @@ h1 .tld { font-size: .5em; }
 .term .d { color: var(--term-blue); text-shadow: 0 0 6px rgba(92, 141, 255, .45); }
 .term a { text-decoration: none; }
 .term a:hover { text-decoration: underline; }
-.cursor { display: inline-block; width: .55em; height: 1em; background: var(--term-fg); vertical-align: -0.15em; animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
 
 /* Games panel */
 .panel {
@@ -284,7 +283,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .splash, .cursor, .game, .drip, .drip::after { animation: none; }
+  .splash, .game, .drip, .drip::after { animation: none; }
   .shot, .play { transition: none; }
   .game:hover .shot, .play:hover { transform: none; }
 }
@@ -296,7 +295,7 @@ footer {
 <div class="screen">
   <header>
     <div class="title-wrap">
-      <h1 id="title" aria-label="jiidu was here"><span id="paint" aria-hidden="true">jiidu was here</span><span class="cursor" aria-hidden="true"></span></h1>
+      <h1 id="title" aria-label="jiidu was here"><span id="paint" aria-hidden="true">jiidu was here</span></h1>
     </div>
   </header>
 
@@ -387,7 +386,7 @@ footer {
   </main>
 
 </div>
-<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.10</span></footer>
+<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.11</span></footer>
 
 <script>
 document.getElementById("count").textContent = `${document.querySelectorAll(".game").length} FOUND`;
