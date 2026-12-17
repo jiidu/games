@@ -112,8 +112,9 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: .75rem; line-h
 .btn:hover { background: #303540; }
 .note { font-size: 1.05rem; color: var(--mute); }
 
-/* README window: set a little apart, so the penguin on top sits in the free space */
-.readme { margin-top: 66px; align-self: end; }
+/* README window: same size as the others, nudged down and right so the penguin on top sits in the free space */
+.readme { transform: translate(28px, 50px); }
+.wins.free .readme { transform: none; }
 .readme h1 { margin: 2px 0 0; font-family: var(--font-pixel); font-weight: 400; font-size: 1rem; line-height: 1.3; color: var(--green); text-shadow: 2px 2px 0 #0c3d1a; }
 .readme .sub { margin: 0 0 4px; color: var(--fg); font-size: 1.3rem; }
 .readme .body { font-size: 1.25rem; }
@@ -154,6 +155,7 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: .75rem; line-h
   .task { position: sticky; bottom: 0; }
   .tasks, .tray .v { display: none; }
   .tray { margin-left: auto; }
+  .readme { transform: none; margin-top: 50px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .win { transition: none; }
@@ -275,7 +277,7 @@ No install: open a window, press <b>./play</b>.
     <li><a href="https://github.com/jiidu" target="_blank" rel="noopener" role="menuitem">Source on GitHub</a></li>
   </ul>
   <div class="tasks" id="tasks"></div>
-  <div class="tray"><span class="v">v1.1.1</span><time id="clock"></time></div>
+  <div class="tray"><span class="v">v1.1.2</span><time id="clock"></time></div>
 </div>
 
 <script>
