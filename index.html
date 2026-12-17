@@ -128,6 +128,24 @@ h1 {
   color: var(--term-fg);
   text-shadow: 0 0 18px rgba(61, 255, 90, .2);
 }
+/* The penguin painted the title: each letter in its own colour, some still dripping */
+h1 .ltr { position: relative; display: inline-block; transition: color .8s ease; text-shadow: 0 0 16px color-mix(in srgb, currentColor 25%, transparent); }
+.drip {
+  position: absolute; top: 78%; width: .125em; height: var(--len); pointer-events: none;
+  background: currentColor; transform-origin: top;
+  animation: ooze var(--ooze) ease-out var(--wait) both;
+}
+.drip::after {
+  content: ""; position: absolute; left: -.0625em; top: 100%; width: .25em; height: .25em; background: currentColor;
+  animation: drop var(--fall) ease-in var(--wait) infinite;
+}
+@keyframes ooze { from { transform: scaleY(0); } }
+@keyframes drop {
+  0% { transform: scale(.3); opacity: 1; }
+  70% { transform: scale(1); opacity: 1; }
+  100% { transform: translateY(2.5em) scale(.6); opacity: 0; }
+}
+h1 .cursor { background: var(--brush, var(--term-fg)); transition: background-color .8s ease; }
 h1 .cursor { width: .75em; height: .95em; margin-left: .2em; vertical-align: -.08em; }
 h1 .tld { font-size: .5em; }
 .splash {
@@ -262,7 +280,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .splash, .cursor, .game { animation: none; }
+  .splash, .cursor, .game, .drip, .drip::after { animation: none; }
   .shot, .play { transition: none; }
   .game:hover .shot, .play:hover { transform: none; }
 }
@@ -274,7 +292,7 @@ footer {
 <div class="screen">
   <header>
     <div class="title-wrap">
-      <h1>jiidu was here<span class="cursor" aria-hidden="true"></span></h1>
+      <h1 id="title" aria-label="jiidu was here"><span id="paint" aria-hidden="true">jiidu was here</span><span class="cursor" aria-hidden="true"></span></h1>
     </div>
   </header>
 
@@ -365,13 +383,52 @@ footer {
   </main>
 
 </div>
-<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.6</span></footer>
+<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.7</span></footer>
 
 <script>
 document.getElementById("count").textContent = `${document.querySelectorAll(".game").length} FOUND`;
 
 /* Game cards */
 document.querySelectorAll(".game").forEach((el, i) => el.style.setProperty("--i", i));
+
+/* Paint colours the penguin's brush cycles through, as [paint, shade] */
+const PAINT = [["#4fd869", "#2c8a41"], ["#ff5fa8", "#a8306a"], ["#5fd8ff", "#2a7fa8"], ["#ffd84f", "#a8862a"], ["#b98cff", "#6a44b0"]];
+
+/* Title: the penguin painted it, one colour per letter, and some paint still runs */
+(() => {
+  const el = document.getElementById("paint");
+  const letters = [...el.textContent].map((ch, i) => {
+    const s = document.createElement("span");
+    s.textContent = ch;
+    if (ch === " ") return s;
+    s.className = "ltr";
+    s.style.color = PAINT[i % PAINT.length][0];
+    return s;
+  });
+  el.replaceChildren(...letters);
+  const painted = letters.filter(s => s.className);
+  let sd = 5; const r = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+  const drip = (s, wait) => {
+    const d = document.createElement("i");
+    d.className = "drip";
+    d.style.left = `${15 + Math.floor(r() * 4) * 18}%`;
+    d.style.setProperty("--len", `${(.2 + r() * .55).toFixed(2)}em`);
+    d.style.setProperty("--ooze", `${(3 + r() * 4).toFixed(1)}s`);
+    d.style.setProperty("--fall", `${(4 + r() * 6).toFixed(1)}s`);
+    d.style.setProperty("--wait", `${wait.toFixed(1)}s`);
+    s.append(d);
+  };
+  // letters that hang below the line (j, y) would hide their drip
+  const flat = painted.filter(s => !"jy".includes(s.textContent));
+  flat.forEach(s => { if (r() < 0.45) drip(s, r() * 3); });
+  /* When the penguin dips its brush, it repaints one letter in the new colour */
+  addEventListener("brush", e => {
+    const s = painted[Math.floor(Math.random() * painted.length)];
+    s.style.color = e.detail;
+    document.getElementById("title").style.setProperty("--brush", e.detail);
+    if (flat.includes(s) && !s.querySelector(".drip")) drip(s, 0);
+  });
+})();
 
 /* Seeded random so textures look the same every visit */
 let seed = 11;
@@ -530,7 +587,6 @@ const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     k: "#23232e", h: "#3d3d4e", w: "#f2f2ea", o: "#f0a020", e: "#08080b",
     y: "#ffff00", d: "#808000", s: "#c0c0c0", S: "#808080"
   };
-  const PAINT = [["#4fd869", "#2c8a41"], ["#ff5fa8", "#a8306a"], ["#5fd8ff", "#2a7fa8"], ["#ffd84f", "#a8862a"], ["#b98cff", "#6a44b0"]];
   const BODY = [
     ".....kkkkkk.....",
     "....khhkkkkk....",
@@ -602,7 +658,10 @@ const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
       }, 180);
     });
   })();
-  setInterval(() => { paint = (paint + 1) % PAINT.length; draw(); }, 6000);
+  setInterval(() => {
+    paint = (paint + 1) % PAINT.length; draw();
+    dispatchEvent(new CustomEvent("brush", { detail: PAINT[paint][0] }));
+  }, 6000);
 })();
 </script>
 </body>
