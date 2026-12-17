@@ -121,7 +121,9 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: .75rem; line-h
 .readme pre { margin: 0; font: inherit; white-space: pre-wrap; color: var(--dim); background: #0b0c0f; padding: 8px 10px;
   border: 2px solid; border-color: var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo); }
 .readme pre b { color: var(--green); font-weight: 400; }
-.penguin { position: absolute; right: 48px; bottom: 100%; width: 48px; height: 60px; image-rendering: pixelated; pointer-events: none; }
+.penguin { position: absolute; right: 48px; bottom: 100%; width: 48px; height: 60px; image-rendering: pixelated; cursor: pointer; transform-origin: 50% 100%; touch-action: manipulation; }
+/* out for a walk: free on the desktop, above the windows, under the taskbar */
+.penguin.roam { position: fixed; right: auto; bottom: auto; z-index: 950; }
 
 /* Taskbar */
 .task { position: relative; z-index: 1000; display: flex; align-items: center; gap: 4px; padding: 3px 4px; background: var(--win);
@@ -277,7 +279,7 @@ No install: open a window, press <b>./play</b>.
     <li><a href="https://github.com/jiidu" target="_blank" rel="noopener" role="menuitem">Source on GitHub</a></li>
   </ul>
   <div class="tasks" id="tasks"></div>
-  <div class="tray"><span class="v">v1.2.3</span><time id="clock"></time></div>
+  <div class="tray"><span class="v">v1.3.0</span><time id="clock"></time></div>
 </div>
 
 <script>
@@ -431,13 +433,13 @@ document.getElementById("count").textContent = `${document.querySelectorAll(".wi
   tick(); setInterval(tick, 15000);
 })();
 
-/* Logo: a penguin sitting on the window.
-   It blinks and waves a flipper now and then. */
+/* Logo: a penguin sitting on the README window. It blinks and waves now and then,
+   sways when its window is dragged (shake hard and it falls off), and every so often
+   hops down to waddle along the window tops, jump between them and come home again. */
 (() => {
   const cv = document.getElementById("penguin"), x = cv.getContext("2d");
-  const COLORS = {
-    k: "#23232e", h: "#3d3d4e", w: "#f2f2ea", o: "#f0a020", e: "#08080b"
-  };
+  const home = document.getElementById("w-readme");
+  const COLORS = { k: "#23232e", h: "#3d3d4e", w: "#f2f2ea", o: "#f0a020", e: "#08080b" };
   const BODY = [
     ".....kkkkkk.....",
     "....khhkkkkk....",
@@ -458,33 +460,44 @@ document.getElementById("count").textContent = `${document.querySelectorAll(".wi
     ".ooooo.kk.ooooo."
   ];
   const set = (rows, X, y, c) => { rows[y] = rows[y].slice(0, X) + c + rows[y].slice(X + 1); };
-  const put = (rows, ox, oy, pal) => rows.forEach((row, y) => [...row].forEach((c, X) => {
-    if (c !== ".") { x.fillStyle = pal[c]; x.fillRect(ox + X, oy + y, 1, 1); }
+  const put = (rows, ox, oy) => rows.forEach((row, y) => [...row].forEach((c, X) => {
+    if (c !== ".") { x.fillStyle = COLORS[c]; x.fillRect(ox + X, oy + y, 1, 1); }
   }));
-  let blink = false, wave = 0;
+  const raise = (body, side) => {
+    // lift a flipper: clear it at the side, raise it by the head (side 0 = left, 1 = right)
+    const m = X => side ? 15 - X : X;
+    [11, 12, 13].forEach(y => { set(body, m(0), y, "."); set(body, m(1), y, "."); });
+    set(body, m(2), 13, "k");
+    return m;
+  };
+  let blink = false, wave = 0, step = 0, air = false;
   function draw() {
     const body = BODY.slice();
     if (blink) { body[3] = "...kkkkkkkkkk..."; body[4] = "...kkwwkkwwkk..."; }
-    if (wave) {
-      // lift the left flipper: clear it at the side, raise it by the head
-      [11, 12, 13].forEach(y => { set(body, 0, y, "."); set(body, 1, y, "."); });
-      set(body, 2, 13, "k");
-      (wave === 1 ? [[1, 8], [0, 7], [1, 7], [0, 6]] : [[1, 8], [0, 8], [1, 9], [0, 7]]).forEach(([X, y]) => set(body, X, y, "k"));
+    if (air) {
+      // both flippers up, feet together
+      [0, 1].forEach(s => { const m = raise(body, s); [[1, 8], [0, 7], [1, 7], [0, 6]].forEach(([X, y]) => set(body, m(X), y, "k")); });
+      body[16] = "...oooo..oooo...";
+    } else if (wave) {
+      const m = raise(body, 0);
+      (wave === 1 ? [[1, 8], [0, 7], [1, 7], [0, 6]] : [[1, 8], [0, 8], [1, 9], [0, 7]]).forEach(([X, y]) => set(body, m(X), y, "k"));
     }
+    // waddle: one foot up at a time
+    if (!air && step === 1) body[16] = ".ooooo.kk.......";
+    if (!air && step === 2) body[16] = ".......kk.ooooo.";
     x.clearRect(0, 0, cv.width, cv.height);
-    put(body, 0, 3, COLORS);
+    put(body, 0, 3);
   }
   draw();
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   const later = (ms, f) => setTimeout(f, ms);
   (function blinks() {
-    later(2500 + Math.random() * 4000, () => {
-      blink = true; draw();
-      later(140, () => { blink = false; draw(); blinks(); });
-    });
+    later(2500 + Math.random() * 4000, () => { blink = true; draw(); later(140, () => { blink = false; draw(); blinks(); }); });
   })();
   (function waves() {
     later(9000 + Math.random() * 9000, () => {
+      if (mode === "walk" || air) return waves();
       let n = 0;
       const flap = setInterval(() => {
         wave = ++n > 6 ? 0 : (n % 2) + 1; draw();
@@ -492,6 +505,171 @@ document.getElementById("count").textContent = `${document.querySelectorAll(".wi
       }, 180);
     });
   })();
+
+  /* ---- movement ---- */
+  const small = matchMedia("(max-width: 899px), (max-height: 640px)");
+  const task = document.querySelector(".task");
+  const PW = 48, PH = 60, G = 0.45;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  // mode: home (sits on README), walk (on a surface), fall (free flight), hop (aimed jump)
+  let mode = "home", surf = null, lx = 0, px = 0, py = 0, vx = 0, vy = 0, dir = 1;
+  let ang = 0, angV = 0, last = null, lastV = null, homeDx = 0;
+  let roamUntil = 0, nextRoam = performance.now() + rnd(15000, 30000), pause = 0, walkT = 0;
+  let hop = null;
+
+  const wins = () => [...document.querySelectorAll("#wins .win")].filter(w => !w.hidden);
+  const top = el => el === "floor" ? { left: 0, right: innerWidth, top: task.getBoundingClientRect().top } : el.getBoundingClientRect();
+  function measureHome() {
+    const c = cv.getBoundingClientRect(), r = home.getBoundingClientRect();
+    homeDx = c.left + PW / 2 - r.left;
+  }
+  function detach() {
+    if (cv.parentNode === document.body) return;
+    const c = cv.getBoundingClientRect();
+    px = c.left + PW / 2; py = c.bottom;
+    document.body.append(cv); cv.classList.add("roam");
+  }
+  function attach() {
+    home.querySelector(".bar").before(cv); cv.classList.remove("roam");
+    cv.style.left = cv.style.top = ""; mode = "home"; surf = null; air = false; step = 0; last = lastV = null;
+    nextRoam = performance.now() + rnd(25000, 50000); draw();
+  }
+  function fall(vx0, vy0) { detach(); mode = "fall"; surf = null; vx = vx0; vy = vy0; air = true; step = 0; draw(); }
+  function land(el) {
+    const r = top(el);
+    mode = "walk"; surf = el; lx = px - r.left; py = r.top; vx = vy = 0; air = false; last = lastV = null;
+    pause = rnd(10, 40); angV += 0.05 * dir; draw();
+  }
+  // jump on an arc so the feet land on (tx, ty) after t frames
+  function jumpTo(el, tx, ty, t) {
+    detach(); mode = "hop"; surf = null; air = true; draw();
+    hop = { el, t, n: 0 };
+    vx = (tx - px) / t; vy = (ty - py) / t - 0.5 * G * t;
+    dir = vx >= 0 ? 1 : -1;
+  }
+  function jumpToSurface(el, tx) {
+    const r = top(el);
+    const d = Math.hypot(tx - px, r.top - py);
+    jumpTo(el, tx, r.top, Math.max(28, Math.min(60, d / 7)));
+  }
+  function goHome() {
+    const r = home.getBoundingClientRect();
+    jumpToSurface(home, r.left + homeDx);
+    hop.home = true;
+  }
+  function pickJump() {
+    // another window top the penguin can reach: not too far sideways, not too high up
+    const opts = wins().filter(w => w !== surf).map(w => ({ w, r: w.getBoundingClientRect() }))
+      .filter(o => o.r.width > 80 && o.r.top > 30 && o.r.top - py > (surf === "floor" ? -440 : -300) && Math.abs((o.r.left + o.r.right) / 2 - px) < 700);
+    if (!opts.length) return false;
+    const o = opts[Math.floor(Math.random() * opts.length)];
+    jumpToSurface(o.w, rnd(o.r.left + 24, o.r.right - 24));
+    return true;
+  }
+  function startRoam() {
+    measureHome(); detach();
+    roamUntil = performance.now() + rnd(30000, 60000);
+    dir = Math.random() < 0.5 ? -1 : 1;
+    if (!pickJump()) jumpTo("floor", px + dir * 120, top("floor").top, 40);
+  }
+
+  cv.addEventListener("click", () => {
+    if (small.matches) return;
+    if (mode === "home") startRoam();
+    else if (mode === "walk") { const r = top(surf); fall(dir * 1.5, -7); py = r.top - 1; }
+  });
+
+  function render() {
+    const tilt = `rotate(${ang}rad)`;
+    if (mode === "home") { cv.style.transform = tilt; return; }
+    cv.style.left = Math.round(px - PW / 2) + "px";
+    cv.style.top = Math.round(py - PH) + "px";
+    cv.style.transform = `${tilt} scaleX(${dir})`;
+  }
+
+  // follow the surface (README at home, or the window walked on): its movement makes the penguin sway
+  function ride(el, k) {
+    const r = el.getBoundingClientRect();
+    const p = { x: r.left, y: r.top };
+    if (last) {
+      const v = { x: (p.x - last.x) / k, y: (p.y - last.y) / k };
+      if (lastV) angV -= (v.x - lastV.x) * 0.012;
+      lastV = v;
+    }
+    last = p;
+    return r;
+  }
+
+  let prev = performance.now();
+  function frame(now) {
+    const k = Math.min(3, (now - prev) / 16.7); prev = now;
+    if (small.matches) { if (mode !== "home") attach(); ang = angV = 0; render(); return requestAnimationFrame(frame); }
+
+    if (mode === "home") {
+      if (home.hidden) { last = lastV = null; }
+      else {
+        ride(home, k);
+        if (Math.abs(ang) > 0.65) { measureHome(); roamUntil = now + rnd(15000, 30000); fall((lastV ? lastV.x : 0) * 0.6, -4); }
+        else if (now > nextRoam && !document.querySelector(".win.max")) startRoam();
+      }
+    } else if (mode === "walk") {
+      if (surf !== "floor" && surf.hidden) fall(0, 0);
+      else {
+        const r = surf === "floor" ? top("floor") : ride(surf, k);
+        py = r.top;
+        if (Math.abs(ang) > 0.65) fall((lastV ? lastV.x : 0) * 0.6, -4);
+        else if (pause > 0) { pause -= k; step = 0; }
+        else {
+          lx += dir * 0.9 * k; walkT += k;
+          const s = walkT % 16 < 8 ? 1 : 2; if (s !== step) { step = s; draw(); }
+          ang += Math.sin(walkT / 16 * Math.PI * 2) * 0.012;  // waddle
+          const w = r.right - r.left;
+          if (lx < 10 || lx > w - 10) {
+            // at the edge: turn back, jump somewhere or just walk off
+            const c = Math.random();
+            if (now > roamUntil && !home.hidden) goHome();
+            else if (c < 0.35 || surf === "floor") { dir = lx < 10 ? 1 : -1; lx = Math.max(10, Math.min(w - 10, lx)); pause = rnd(10, 50); step = 0; draw(); }
+            else if (c < 0.7 && pickJump()) {}
+            else { px = r.left + lx; fall(dir * 1.2, -2.5); }
+          } else if (Math.random() < 0.004 * k) {
+            if (now > roamUntil && !home.hidden) goHome();
+            else if (surf === "floor" ? Math.random() < 0.6 && pickJump() : false) {}
+            else if (Math.random() < 0.5) { pause = rnd(30, 120); step = 0; draw(); }
+            else if (Math.random() < 0.5) { dir = -dir; }
+            else pickJump();
+          }
+        }
+        if (mode === "walk") px = r.left + lx;
+      }
+    } else {
+      // in the air
+      const oy = py;
+      vy += G * k; px += vx * k; py += vy * k;
+      if (px < PW / 2 || px > innerWidth - PW / 2) { vx = -vx; dir = -dir; px = Math.max(PW / 2, Math.min(innerWidth - PW / 2, px)); }
+      if (mode === "hop") {
+        hop.n += k;
+        if (hop.n >= hop.t) {
+          const el = hop.el, r = top(el);
+          if (el !== "floor" && el.hidden) fall(vx, vy);
+          else if (hop.home) { attach(); angV += 0.06; }
+          else { px = Math.max(r.left + 10, Math.min(r.right - 10, px)); py = r.top; land(el); }
+        }
+      } else {
+        // falling: land on the first window top (or the taskbar) the feet pass through
+        const hit = wins().find(w => { const r = w.getBoundingClientRect(); return vy > 0 && oy <= r.top && py >= r.top && px > r.left + 6 && px < r.right - 6; });
+        const floor = top("floor").top;
+        if (hit) { py = hit.getBoundingClientRect().top; land(hit); }
+        else if (py >= floor) { py = floor; land("floor"); }
+      }
+    }
+    // spring back upright
+    angV += (-ang * 0.06 - angV * 0.12) * k;
+    ang += angV * k;
+    ang = Math.max(-1.2, Math.min(1.2, ang));
+    render();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
