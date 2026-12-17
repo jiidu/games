@@ -132,18 +132,23 @@ h1 {
 h1 .ltr { position: relative; display: inline-block; }
 .drip {
   position: absolute; top: 78%; width: .125em; height: var(--len); pointer-events: none;
-  background: currentColor; transform-origin: top;
-  animation: ooze var(--ooze) ease-out var(--wait) both;
+  background: currentColor;
+  animation: ooze var(--fall) ease-in-out var(--wait) infinite;
 }
 .drip::after {
-  content: ""; position: absolute; left: -.0625em; top: 100%; width: .25em; height: .25em; background: currentColor;
+  content: ""; position: absolute; left: -.0625em; top: 100%; width: .25em; height: .25em; background: currentColor; transform-origin: top;
   animation: drop var(--fall) ease-in var(--wait) infinite;
 }
-@keyframes ooze { from { transform: scaleY(0); } }
+/* The run creeps down while a drop swells at its tip; the drop falls and the run pulls back */
+@keyframes ooze {
+  0%, 100% { height: calc(var(--len) * .4); }
+  72%, 78% { height: var(--len); }
+  92% { height: calc(var(--len) * .45); }
+}
 @keyframes drop {
-  0% { transform: scale(.3); opacity: 1; }
-  70% { transform: scale(1); opacity: 1; }
-  100% { transform: translateY(2.5em) scale(.6); opacity: 0; }
+  0% { transform: scale(.4); opacity: 1; }
+  74% { transform: scale(1); opacity: 1; }
+  100% { transform: translateY(3em) scale(.7); opacity: 0; }
 }
 h1 .cursor { width: .75em; height: .95em; margin-left: .2em; vertical-align: -.08em; }
 h1 .tld { font-size: .5em; }
@@ -382,7 +387,7 @@ footer {
   </main>
 
 </div>
-<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.9</span></footer>
+<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.10</span></footer>
 
 <script>
 document.getElementById("count").textContent = `${document.querySelectorAll(".game").length} FOUND`;
@@ -401,14 +406,13 @@ document.querySelectorAll(".game").forEach((el, i) => el.style.setProperty("--i"
   });
   el.replaceChildren(...words.flatMap((s, i) => i ? [" ", s] : [s]));
   /* Two short drips: under the d of jiidu and the last e of here */
-  [[0, 63, .35, 9], [2, 86, .5, 13]].forEach(([w, left, len, fall]) => {
+  [[0, 63, .45, 4.5], [2, 86, .6, 6]].forEach(([w, left, len, fall]) => {
     const d = document.createElement("i");
     d.className = "drip";
     d.style.left = `${left}%`;
     d.style.setProperty("--len", `${len}em`);
-    d.style.setProperty("--ooze", "5s");
     d.style.setProperty("--fall", `${fall}s`);
-    d.style.setProperty("--wait", `${w * .8 + .5}s`);
+    d.style.setProperty("--wait", `${-w}s`);
     words[w].append(d);
   });
 })();
