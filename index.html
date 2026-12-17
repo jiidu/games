@@ -383,7 +383,7 @@ footer {
   </main>
 
 </div>
-<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.7</span></footer>
+<footer>© 2026 JP Hakoluoto · <span class="version">v1.0.8</span></footer>
 
 <script>
 document.getElementById("count").textContent = `${document.querySelectorAll(".game").length} FOUND`;
@@ -392,41 +392,35 @@ document.getElementById("count").textContent = `${document.querySelectorAll(".ga
 document.querySelectorAll(".game").forEach((el, i) => el.style.setProperty("--i", i));
 
 /* Paint colours the penguin's brush cycles through, as [paint, shade] */
-const PAINT = [["#4fd869", "#2c8a41"], ["#ff5fa8", "#a8306a"], ["#5fd8ff", "#2a7fa8"], ["#ffd84f", "#a8862a"], ["#b98cff", "#6a44b0"]];
+const PAINT = [["#4fd869", "#2c8a41"], ["#ff5fa8", "#a8306a"], ["#5fd8ff", "#2a7fa8"]];
 
-/* Title: the penguin painted it, one colour per letter, and some paint still runs */
+/* Title: the penguin painted it, one colour per word, and a little paint still runs */
 (() => {
   const el = document.getElementById("paint");
-  const letters = [...el.textContent].map((ch, i) => {
+  const words = el.textContent.split(" ").map((w, i) => {
     const s = document.createElement("span");
-    s.textContent = ch;
-    if (ch === " ") return s;
     s.className = "ltr";
+    s.textContent = w;
     s.style.color = PAINT[i % PAINT.length][0];
     return s;
   });
-  el.replaceChildren(...letters);
-  const painted = letters.filter(s => s.className);
-  let sd = 5; const r = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
-  const drip = (s, wait) => {
+  el.replaceChildren(...words.flatMap((s, i) => i ? [" ", s] : [s]));
+  /* Two short drips: under the d of jiidu and the last e of here */
+  [[0, 63, .35, 9], [2, 86, .5, 13]].forEach(([w, left, len, fall]) => {
     const d = document.createElement("i");
     d.className = "drip";
-    d.style.left = `${15 + Math.floor(r() * 4) * 18}%`;
-    d.style.setProperty("--len", `${(.2 + r() * .55).toFixed(2)}em`);
-    d.style.setProperty("--ooze", `${(3 + r() * 4).toFixed(1)}s`);
-    d.style.setProperty("--fall", `${(4 + r() * 6).toFixed(1)}s`);
-    d.style.setProperty("--wait", `${wait.toFixed(1)}s`);
-    s.append(d);
-  };
-  // letters that hang below the line (j, y) would hide their drip
-  const flat = painted.filter(s => !"jy".includes(s.textContent));
-  flat.forEach(s => { if (r() < 0.45) drip(s, r() * 3); });
-  /* When the penguin dips its brush, it repaints one letter in the new colour */
+    d.style.left = `${left}%`;
+    d.style.setProperty("--len", `${len}em`);
+    d.style.setProperty("--ooze", "5s");
+    d.style.setProperty("--fall", `${fall}s`);
+    d.style.setProperty("--wait", `${w * .8 + .5}s`);
+    words[w].append(d);
+  });
+  /* Each time the penguin dips its brush, it repaints the next word in the new colour */
+  let n = 0;
   addEventListener("brush", e => {
-    const s = painted[Math.floor(Math.random() * painted.length)];
-    s.style.color = e.detail;
+    words[n++ % words.length].style.color = e.detail;
     document.getElementById("title").style.setProperty("--brush", e.detail);
-    if (flat.includes(s) && !s.querySelector(".drip")) drip(s, 0);
   });
 })();
 
