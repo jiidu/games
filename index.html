@@ -396,6 +396,11 @@ document.getElementById("count").textContent = `${document.querySelectorAll(".wi
     all.forEach(o => { o.classList.toggle("active", o === w); btn.get(o).classList.toggle("on", o === w && !o.hidden); });
     w.style.zIndex = ++z;
   }
+  /* A press on the wallpaper or an empty spot of the taskbar leaves no window active */
+  addEventListener("pointerdown", e => {
+    if (e.target.closest(".win, [data-win], .tasks button")) return;
+    all.forEach(o => { o.classList.remove("active"); btn.get(o).classList.remove("on"); });
+  });
   function show(w) { w.hidden = false; btn.get(w).hidden = false; focus(w); if (small.matches) w.scrollIntoView({ behavior: "smooth", block: "start" }); }
   /* minimise keeps the taskbar button; close removes it until the window is opened again */
   function hide(w, closed) {
