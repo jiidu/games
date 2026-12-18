@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jiidu Games – Free Browser Games by JP Hakoluoto</title>
-<meta name="description" content="Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess and descend in NetHack 4D. No install, just play in your browser.">
+<meta name="description" content="Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, play hockey in GnuHL, learn species in LibreWild, dig in Arkeol, play LokiChess and descend in NetHack 4D. No install, just play in your browser.">
 <link rel="canonical" href="https://jiidu.github.io/games/">
 <meta name="theme-color" content="#2a140a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jiidu Games">
 <meta property="og:title" content="Jiidu Games – Free Browser Games by JP Hakoluoto">
-<meta property="og:description" content="Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess and descend in NetHack 4D. No install, just play in your browser.">
+<meta property="og:description" content="Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, play hockey in GnuHL, learn species in LibreWild, dig in Arkeol, play LokiChess and descend in NetHack 4D. No install, just play in your browser.">
 <meta property="og:url" content="https://jiidu.github.io/games/">
 <meta property="og:image" content="https://jiidu.github.io/games/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   "@type": "WebSite",
   "name": "Jiidu Games",
   "url": "https://jiidu.github.io/games/",
-  "description": "Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess and descend in NetHack 4D. No install, just play in your browser.",
+  "description": "Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, play hockey in GnuHL, learn species in LibreWild, dig in Arkeol, play LokiChess and descend in NetHack 4D. No install, just play in your browser.",
   "inLanguage": "en",
   "author": {
     "@type": "Person",
@@ -173,6 +173,7 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: .75rem; line-h
 <div class="desk">
   <nav class="icons" aria-label="Desktop">
       <button type="button" class="icon" data-win="w-sisurally"><img src="img/sisurally.webp" alt="" width="48" height="30"><span>Sisu Rally</span></button>
+      <button type="button" class="icon" data-win="w-gnuhl"><img src="img/gnuhl.webp" alt="" width="48" height="30"><span>GnuHL</span></button>
       <button type="button" class="icon" data-win="w-librewild"><img src="img/librewild.webp" alt="" width="48" height="30"><span>LibreWild</span></button>
       <button type="button" class="icon" data-win="w-arkeol"><img src="img/arkeol.webp" alt="" width="48" height="30"><span>Arkeol</span></button>
       <button type="button" class="icon" data-win="w-lokichess"><img src="img/lokichess.webp" alt="" width="48" height="30"><span>LokiChess</span></button>
@@ -187,11 +188,25 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: .75rem; line-h
           <a class="shot" href="https://sisurally.net" target="_blank" rel="noopener" aria-label="Play Sisu Rally">
             <img src="img/sisurally.webp" alt="Rally car on a snowy forest stage in Sisu Rally" width="960" height="600">
           </a>
-          <div class="title-row"><h2 id="h-sisurally">Sisu Rally</h2></div>
-          <p>Finnish gravel rally. Flat out through forest stages, sideways through the corners. Sisu required.</p>
+          <div class="title-row"><h2 id="h-sisurally">Sisu Rally</h2><span class="badge">OPEN SOURCE</span></div>
+          <p>Finnish gravel rally. Flat out through forest stages, sideways through the corners. Sisu required. Now open source: every leaderboard time is replayed on the server, so it can&#x27;t be faked.</p>
           <div class="row">
             <a class="btn play" href="https://sisurally.net" target="_blank" rel="noopener" aria-label="Play Sisu Rally">./play</a>
-            <span class="note">Not open source yet, to prevent cheating</span>
+            <a class="btn" href="https://github.com/jiidu/sisurally" target="_blank" rel="noopener" aria-label="Sisu Rally source code">git clone</a>
+          </div>
+        </div>
+      </article>
+      <article class="win" id="w-gnuhl" data-title="GnuHL" aria-labelledby="h-gnuhl">
+        <div class="bar"><span class="t">gnuhl &mdash; ~/games</span><span class="ctl"><button type="button" data-act="min" aria-label="Minimise">_</button><button type="button" data-act="max" aria-label="Maximise">&#9633;</button><button type="button" data-act="close" aria-label="Close">&times;</button></span></div>
+        <div class="body">
+          <a class="shot" href="https://jiidu.github.io/gnuhl/" target="_blank" rel="noopener" aria-label="Play GnuHL">
+            <img src="img/gnuhl.webp" alt="GnuHL title screen: a horned helmet logo over the ice rink, with two pixel-art hockey players on each side" width="960" height="600">
+          </a>
+          <div class="title-row"><h2 id="h-gnuhl">GnuHL</h2><span class="badge">NEW</span></div>
+          <p>Open source hockey. Slow, heavy, violent 2-on-2 hockey with 16-bit pixel art: dekes, saucer passes, big saves and bone-crushing hits. An early prototype, played with a keyboard and mouse.</p>
+          <div class="row">
+            <a class="btn play" href="https://jiidu.github.io/gnuhl/" target="_blank" rel="noopener" aria-label="Play GnuHL">./play</a>
+            <a class="btn" href="https://github.com/jiidu/gnuhl" target="_blank" rel="noopener" aria-label="GnuHL source code">git clone</a>
           </div>
         </div>
       </article>
@@ -273,6 +288,7 @@ No install: open a window, press <b>./play</b>.
   <ul class="menu" id="menu" role="menu" hidden>
     <li class="head" role="presentation">Games</li>
         <li><a href="https://sisurally.net" target="_blank" rel="noopener" role="menuitem">Sisu Rally</a></li>
+        <li><a href="https://jiidu.github.io/gnuhl/" target="_blank" rel="noopener" role="menuitem">GnuHL</a></li>
         <li><a href="https://librewild.org" target="_blank" rel="noopener" role="menuitem">LibreWild</a></li>
         <li><a href="https://jiidu.github.io/arkeol/" target="_blank" rel="noopener" role="menuitem">Arkeol</a></li>
         <li><a href="https://lokichess.com" target="_blank" rel="noopener" role="menuitem">LokiChess</a></li>
@@ -282,7 +298,7 @@ No install: open a window, press <b>./play</b>.
     <li><a href="https://github.com/jiidu" target="_blank" rel="noopener" role="menuitem">Source on GitHub</a></li>
   </ul>
   <div class="tasks" id="tasks"></div>
-  <div class="tray"><span class="v">v1.4.0</span><time id="clock"></time></div>
+  <div class="tray"><span class="v">v1.5.0</span><time id="clock"></time></div>
 </div>
 
 <script>
