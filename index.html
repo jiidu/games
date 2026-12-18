@@ -79,7 +79,7 @@ button { font: inherit; color: inherit; }
 .icon:hover span:last-child, .icon:focus-visible span:last-child { background: var(--green-lo); }
 
 /* Windows */
-.wins { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 18px; width: 100%; max-width: 84rem; margin: 0 auto; padding-top: 58px; align-content: start; --u: 16px; --ar: 16 / 9; }
+.wins { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 18px; width: 100%; max-width: 84rem; margin: 0 auto; padding-top: 58px; align-content: start; align-items: start; --u: 16px; --ar: 16 / 9; }
 .win { position: relative; background: var(--win); display: flex; flex-direction: column; min-width: 0;
   border: 2px solid; border-color: var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi);
   box-shadow: 1px 1px 0 #000, 8px 10px 0 rgba(0, 0, 0, .35); }
@@ -140,6 +140,11 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: calc(0.75 * va
 .tray { height: 28px; display: flex; align-items: center; gap: 12px; padding: 0 10px; font-size: 1.15rem; color: var(--dim);
   border: 2px solid; border-color: var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo); }
 .tray .v { color: var(--mute); }
+/* tray icons: what every game runs on */
+.tray .ti { display: flex; align-items: center; height: 22px; padding: 0 3px; }
+.tray .ti svg { width: 16px; height: 16px; shape-rendering: crispEdges; }
+.tray .ti:hover { background: var(--green-lo); }
+.tray .ti + .ti { margin-left: -8px; }
 .menu { position: absolute; left: 4px; bottom: calc(100% + 2px); min-width: 220px; margin: 0; padding: 4px; list-style: none; background: var(--win);
   border: 2px solid; border-color: var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi); box-shadow: 4px 4px 0 rgba(0,0,0,.45); }
 .menu[hidden] { display: none; }
@@ -190,6 +195,8 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: calc(0.75 * va
 Jiidu is a game and software developer who values Linux, the open source world and the games of the 90s.
 
 No install: open a window, press <b>./play</b>.
+
+Code on GitHub, served by Cloudflare.
 
 <span id="count"></span> &middot; &copy; 2026 JP Hakoluoto</pre>
         </div>
@@ -296,7 +303,7 @@ No install: open a window, press <b>./play</b>.
     <li><a href="https://github.com/jiidu" target="_blank" rel="noopener" role="menuitem">Source on GitHub</a></li>
   </ul>
   <div class="tasks" id="tasks"></div>
-  <div class="tray"><span class="v">v1.5.0</span><time id="clock"></time></div>
+  <div class="tray"><a class="ti" href="https://github.com/jiidu" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#e8ece9"><rect x="3" y="1" width="3" height="3"/><rect x="4" y="4" width="1" height="8"/><rect x="3" y="12" width="3" height="3"/><rect x="10" y="3" width="3" height="3"/><rect x="11" y="6" width="1" height="3"/><rect x="5" y="9" width="7" height="1"/></svg></a><a class="ti" href="https://www.cloudflare.com" target="_blank" rel="noopener" title="Served by Cloudflare" aria-label="Served by Cloudflare"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#f38020"><rect x="6" y="3" width="4" height="1"/><rect x="5" y="4" width="6" height="2"/><rect x="10" y="5" width="3" height="1"/><rect x="3" y="6" width="11" height="1"/><rect x="2" y="7" width="13" height="3"/><rect x="3" y="10" width="11" height="1"/><rect x="10" y="8" width="4" height="2" fill="#faae40"/></svg></a><span class="v">v1.6.0</span><time id="clock"></time></div>
 </div>
 
 <script>
