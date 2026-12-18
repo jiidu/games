@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jiidu Games – Free Browser Games by JP Hakoluoto</title>
-<meta name="description" content="Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess and descend in NetHack 4D. No install, just play in your browser.">
+<meta name="description" content="Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess, descend in NetHack 4D and play hockey in GnuHL. No install, just play in your browser.">
 <link rel="canonical" href="https://jiidu.github.io/games/">
 <meta name="theme-color" content="#2a140a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jiidu Games">
 <meta property="og:title" content="Jiidu Games – Free Browser Games by JP Hakoluoto">
-<meta property="og:description" content="Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess and descend in NetHack 4D. No install, just play in your browser.">
+<meta property="og:description" content="Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess, descend in NetHack 4D and play hockey in GnuHL. No install, just play in your browser.">
 <meta property="og:url" content="https://jiidu.github.io/games/">
 <meta property="og:image" content="https://jiidu.github.io/games/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   "@type": "WebSite",
   "name": "Jiidu Games",
   "url": "https://jiidu.github.io/games/",
-  "description": "Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess and descend in NetHack 4D. No install, just play in your browser.",
+  "description": "Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess, descend in NetHack 4D and play hockey in GnuHL. No install, just play in your browser.",
   "inLanguage": "en",
   "author": {
     "@type": "Person",
@@ -79,7 +79,7 @@ button { font: inherit; color: inherit; }
 .icon:hover span:last-child, .icon:focus-visible span:last-child { background: var(--green-lo); }
 
 /* Windows */
-.wins { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 18px; width: 100%; max-width: 66rem; margin: 0 auto; align-content: start; }
+.wins { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 18px; width: 100%; max-width: 84rem; margin: 0 auto; padding-top: 58px; align-content: start; --u: 16px; --ar: 16 / 9; }
 .win { position: relative; background: var(--win); display: flex; flex-direction: column; min-width: 0;
   border: 2px solid; border-color: var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi);
   box-shadow: 1px 1px 0 #000, 8px 10px 0 rgba(0, 0, 0, .35); }
@@ -88,7 +88,7 @@ button { font: inherit; color: inherit; }
 .win.max { position: fixed !important; left: 0 !important; top: 0 !important; width: 100% !important; height: calc(100dvh - var(--task)); z-index: 900 !important; }
 .win.max .body { overflow: auto; }
 .bar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 3px 0 8px; background: linear-gradient(90deg, #2a2e38, #3a3f4c); color: var(--mute);
-  font-size: 1.15rem; cursor: grab; user-select: none; touch-action: none; }
+  font-size: calc(1.15 * var(--u)); cursor: grab; user-select: none; touch-action: none; }
 .win.active .bar { background: linear-gradient(90deg, var(--green-lo), #3fbf5a); color: #fff; }
 .bar:active { cursor: grabbing; }
 .bar .t { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -97,27 +97,25 @@ button { font: inherit; color: inherit; }
   border: 2px solid; border-color: var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi); }
 .ctl button:active { border-color: var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo); }
 .body { padding: 8px; display: grid; gap: 6px; align-content: start; }
-.shot { display: block; aspect-ratio: 16 / 9; border: 2px solid; border-color: var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo); background: #000; }
+.shot { display: block; aspect-ratio: var(--ar); border: 2px solid; border-color: var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo); background: #000; }
 .shot img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .shot:hover img { filter: brightness(1.12); }
 .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; }
-h2 { font-family: var(--font-pixel); font-weight: 400; font-size: .75rem; line-height: 1.3; margin: 2px 0 0; color: #9fd8ab; }
-.badge { font-family: var(--font-pixel); font-size: .5rem; line-height: 1; color: var(--gold); border: 1px solid #8a7a34; padding: .22rem .3rem; }
-.body p { margin: 0; color: var(--dim); font-size: 1.2rem; line-height: 1.1; }
+h2 { font-family: var(--font-pixel); font-weight: 400; font-size: calc(0.75 * var(--u)); line-height: 1.3; margin: 2px 0 0; color: #9fd8ab; }
+.badge { font-family: var(--font-pixel); font-size: calc(0.5 * var(--u)); line-height: 1; color: var(--gold); border: 1px solid #8a7a34; padding: .22rem .3rem; }
+.body p { margin: 0; color: var(--dim); font-size: calc(1.2 * var(--u)); line-height: 1.1; }
 .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-.btn { display: inline-block; padding: 0 .7rem; background: var(--face); text-decoration: none; font-size: 1.25rem;
+.btn { display: inline-block; padding: 0 .7rem; background: var(--face); text-decoration: none; font-size: calc(1.25 * var(--u));
   border: 2px solid; border-color: var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi); }
 .btn:active { border-color: var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo); }
 .btn.play { color: var(--green); }
 .btn:hover { background: #303540; }
 .note { font-size: 1.05rem; color: var(--mute); }
 
-/* README window: same size as the others, nudged down and right so the penguin on top sits in the free space */
-.readme { transform: translate(28px, 50px); }
-.wins.free .readme { transform: none; }
-.readme h1 { margin: 2px 0 0; font-family: var(--font-pixel); font-weight: 400; font-size: 1rem; line-height: 1.3; color: var(--green); text-shadow: 2px 2px 0 #0c3d1a; }
-.readme .sub { margin: 0 0 4px; color: var(--fg); font-size: 1.3rem; }
-.readme .body { font-size: 1.25rem; }
+/* README window: first, the same size as the others; the penguin stands on it in the space above the first row */
+.readme h1 { margin: 2px 0 0; font-family: var(--font-pixel); font-weight: 400; font-size: calc(1 * var(--u)); line-height: 1.3; color: var(--green); text-shadow: 2px 2px 0 #0c3d1a; }
+.readme .sub { margin: 0 0 4px; color: var(--fg); font-size: calc(1.3 * var(--u)); }
+.readme .body { font-size: calc(1.25 * var(--u)); }
 .readme pre { margin: 0; font: inherit; white-space: pre-wrap; color: var(--dim); background: #0b0c0f; padding: 8px 10px;
   border: 2px solid; border-color: var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo); }
 .readme pre b { color: var(--green); font-weight: 400; }
@@ -151,16 +149,16 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: .75rem; line-h
 .menu hr { border: 0; border-top: 1px solid var(--win-lo); border-bottom: 1px solid var(--win-hi); margin: 4px 2px; }
 
 /* Small screens: a plain stack of windows, no dragging */
-@media (max-width: 899px), (max-height: 640px) {
+@media (max-width: 899px), (max-height: 680px) {
   body { height: auto; min-height: 100dvh; overflow: auto; }
   .desk { padding: 10px 12px 18px; overflow: visible; }
   .icons { display: none; }
-  .wins { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 30px 16px; }
+  .wins { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 30px 16px; padding-top: 0; max-width: none !important; }
   .bar { cursor: default; }
   .task { position: sticky; bottom: 0; }
   .tasks, .tray .v { display: none; }
   .tray { margin-left: auto; }
-  .readme { transform: none; margin-top: 50px; }
+  .readme { margin-top: 50px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .win { transition: none; }
@@ -172,26 +170,41 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: .75rem; line-h
 <canvas class="space" id="space" aria-hidden="true"></canvas>
 <div class="desk">
   <nav class="icons" aria-label="Desktop">
+      <button type="button" class="icon" data-win="w-readme"><span class="doc" aria-hidden="true"></span><span>README.txt</span></button>
       <button type="button" class="icon" data-win="w-sisurally"><img src="img/sisurally.webp" alt="" width="48" height="30"><span>Sisu Rally</span></button>
       <button type="button" class="icon" data-win="w-librewild"><img src="img/librewild.webp" alt="" width="48" height="30"><span>LibreWild</span></button>
       <button type="button" class="icon" data-win="w-arkeol"><img src="img/arkeol.webp" alt="" width="48" height="30"><span>Arkeol</span></button>
       <button type="button" class="icon" data-win="w-lokichess"><img src="img/lokichess.webp" alt="" width="48" height="30"><span>LokiChess</span></button>
       <button type="button" class="icon" data-win="w-nethack4d"><img src="img/nethack4d.webp" alt="" width="48" height="30"><span>NetHack 4D</span></button>
-      <button type="button" class="icon" data-win="w-readme"><span class="doc" aria-hidden="true"></span><span>README.txt</span></button>
+      <button type="button" class="icon" data-win="w-gnuhl"><img src="img/gnuhl.webp" alt="" width="48" height="30"><span>GnuHL</span></button>
   </nav>
   <!-- Add a game: copy one window <article>, its desktop icon above and its menu item below. Screenshots live in img/, 16:10. -->
   <main class="wins" id="wins">
+      <article class="win readme" id="w-readme" data-title="Jiidu Games" aria-labelledby="h-readme">
+        <canvas class="penguin" id="penguin" width="16" height="20" aria-hidden="true"></canvas>
+        <div class="bar"><span class="t" id="h-readme">README.txt &mdash; ~/</span><span class="ctl"><button type="button" data-act="min" aria-label="Minimise">_</button><button type="button" data-act="max" aria-label="Maximise">&#9633;</button><button type="button" data-act="close" aria-label="Close">&times;</button></span></div>
+        <div class="body">
+          <h1>Jiidu Games</h1>
+          <p class="sub">Free browser games by JP Hakoluoto</p>
+          <pre><b>$ cat README.txt</b>
+Jiidu is a game and software developer who values Linux, the open source world and the games of the 90s.
+
+No install: open a window, press <b>./play</b>.
+
+<span id="count"></span> &middot; &copy; 2026 JP Hakoluoto</pre>
+        </div>
+      </article>
       <article class="win" id="w-sisurally" data-title="Sisu Rally" aria-labelledby="h-sisurally">
         <div class="bar"><span class="t">sisu-rally &mdash; ~/games</span><span class="ctl"><button type="button" data-act="min" aria-label="Minimise">_</button><button type="button" data-act="max" aria-label="Maximise">&#9633;</button><button type="button" data-act="close" aria-label="Close">&times;</button></span></div>
         <div class="body">
           <a class="shot" href="https://sisurally.net" target="_blank" rel="noopener" aria-label="Play Sisu Rally">
             <img src="img/sisurally.webp" alt="Rally car on a snowy forest stage in Sisu Rally" width="960" height="600">
           </a>
-          <div class="title-row"><h2 id="h-sisurally">Sisu Rally</h2></div>
-          <p>Finnish gravel rally. Flat out through forest stages, sideways through the corners. Sisu required.</p>
+          <div class="title-row"><h2 id="h-sisurally">Sisu Rally</h2><span class="badge">OPEN SOURCE</span></div>
+          <p>Finnish gravel rally. Flat out through forest stages, sideways through the corners. Sisu required. Now open source.</p>
           <div class="row">
             <a class="btn play" href="https://sisurally.net" target="_blank" rel="noopener" aria-label="Play Sisu Rally">./play</a>
-            <span class="note">Not open source yet, to prevent cheating</span>
+            <a class="btn" href="https://github.com/jiidu/sisurally" target="_blank" rel="noopener" aria-label="Sisu Rally source code">git clone</a>
           </div>
         </div>
       </article>
@@ -251,18 +264,18 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: .75rem; line-h
           </div>
         </div>
       </article>
-      <article class="win readme" id="w-readme" data-title="README.txt" aria-labelledby="h-readme">
-        <canvas class="penguin" id="penguin" width="16" height="20" aria-hidden="true"></canvas>
-        <div class="bar"><span class="t" id="h-readme">README.txt &mdash; ~/</span><span class="ctl"><button type="button" data-act="min" aria-label="Minimise">_</button><button type="button" data-act="max" aria-label="Maximise">&#9633;</button><button type="button" data-act="close" aria-label="Close">&times;</button></span></div>
+      <article class="win" id="w-gnuhl" data-title="GnuHL" aria-labelledby="h-gnuhl">
+        <div class="bar"><span class="t">gnuhl &mdash; ~/games</span><span class="ctl"><button type="button" data-act="min" aria-label="Minimise">_</button><button type="button" data-act="max" aria-label="Maximise">&#9633;</button><button type="button" data-act="close" aria-label="Close">&times;</button></span></div>
         <div class="body">
-          <h1>Jiidu Games</h1>
-          <p class="sub">Free browser games by JP Hakoluoto</p>
-          <pre><b>$ cat README.txt</b>
-Jiidu is a game and software developer who values Linux, the open source world and the games of the 90s.
-
-No install: open a window, press <b>./play</b>.
-
-<span id="count"></span> &middot; &copy; 2026 JP Hakoluoto</pre>
+          <a class="shot" href="https://jiidu.github.io/gnuhl/" target="_blank" rel="noopener" aria-label="Play GnuHL">
+            <img src="img/gnuhl.webp" alt="Pixel-art hockey in GnuHL: two players in red and one in white chase the puck at centre ice, with the crowd in the stands" width="960" height="600">
+          </a>
+          <div class="title-row"><h2 id="h-gnuhl">GnuHL</h2><span class="badge">NEW</span></div>
+          <p>Open source 2-on-2 hockey in 16-bit pixel art. Slow, heavy and violent. An early prototype, for keyboard and mouse.</p>
+          <div class="row">
+            <a class="btn play" href="https://jiidu.github.io/gnuhl/" target="_blank" rel="noopener" aria-label="Play GnuHL">./play</a>
+            <a class="btn" href="https://github.com/jiidu/gnuhl" target="_blank" rel="noopener" aria-label="GnuHL source code">git clone</a>
+          </div>
         </div>
       </article>
   </main>
@@ -277,12 +290,13 @@ No install: open a window, press <b>./play</b>.
         <li><a href="https://jiidu.github.io/arkeol/" target="_blank" rel="noopener" role="menuitem">Arkeol</a></li>
         <li><a href="https://lokichess.com" target="_blank" rel="noopener" role="menuitem">LokiChess</a></li>
         <li><a href="https://jiidu.github.io/nethack-4d/" target="_blank" rel="noopener" role="menuitem">NetHack 4D</a></li>
+        <li><a href="https://jiidu.github.io/gnuhl/" target="_blank" rel="noopener" role="menuitem">GnuHL</a></li>
     <li role="presentation"><hr></li>
     <li><button type="button" role="menuitem" data-win="w-readme">README.txt</button></li>
     <li><a href="https://github.com/jiidu" target="_blank" rel="noopener" role="menuitem">Source on GitHub</a></li>
   </ul>
   <div class="tasks" id="tasks"></div>
-  <div class="tray"><span class="v">v1.4.0</span><time id="clock"></time></div>
+  <div class="tray"><span class="v">v1.5.0</span><time id="clock"></time></div>
 </div>
 
 <script>
@@ -362,7 +376,7 @@ document.getElementById("count").textContent = `${document.querySelectorAll(".wi
 (() => {
   const wins = document.getElementById("wins"), tasks = document.getElementById("tasks");
   const all = [...wins.querySelectorAll(".win")];
-  const small = matchMedia("(max-width: 899px), (max-height: 640px)");
+  const small = matchMedia("(max-width: 899px), (max-height: 680px)");
   let z = 10;
   const btn = new Map();
   all.forEach(w => {
@@ -391,10 +405,26 @@ document.getElementById("count").textContent = `${document.querySelectorAll(".wi
     at.forEach(([w, r]) => Object.assign(w.style, { left: `${r.left - box.left}px`, top: `${r.top - box.top}px`, width: `${r.width}px` }));
     wins.classList.add("free");
   }
+  /* Narrow the windows until they all fit on the desktop without scrolling */
+  function fit() {
+    wins.style.maxWidth = ""; wins.style.removeProperty("--u"); wins.style.removeProperty("--ar");
+    if (small.matches || wins.classList.contains("free")) return;
+    const desk = wins.parentElement, cs = getComputedStyle(desk);
+    const room = desk.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 10;
+    for (let i = 0; i <= 10; i++) {
+      wins.style.setProperty("--u", `${16 - 0.4 * i}px`); wins.style.setProperty("--ar", `${16 / 9 + 0.05 * i}`);
+      if (wins.offsetHeight <= room) return;
+    }
+    let w = wins.offsetWidth;
+    for (let i = 0; i < 30 && wins.offsetHeight > room && w > 760; i++) { w *= 0.96; wins.style.maxWidth = `${w}px`; }
+  }
+  fit(); document.fonts && document.fonts.ready.then(fit);
   addEventListener("resize", () => {
-    if (!wins.classList.contains("free")) return;
-    wins.classList.remove("free"); wins.style.height = "";
-    all.forEach(w => Object.assign(w.style, { left: "", top: "", width: "" }));
+    if (wins.classList.contains("free")) {
+      wins.classList.remove("free"); wins.style.height = "";
+      all.forEach(w => Object.assign(w.style, { left: "", top: "", width: "" }));
+    }
+    fit();
   });
   all.forEach(w => {
     w.addEventListener("pointerdown", () => focus(w));
@@ -512,7 +542,7 @@ document.getElementById("count").textContent = `${document.querySelectorAll(".wi
   }
 
   /* ---- movement ---- */
-  const small = matchMedia("(max-width: 899px), (max-height: 640px)");
+  const small = matchMedia("(max-width: 899px), (max-height: 680px)");
   const task = document.querySelector(".task");
   const PW = 48, PH = 60, G = 0.45;
   const rnd = (a, b) => a + Math.random() * (b - a);
