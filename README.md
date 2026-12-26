@@ -1,6 +1,6 @@
 # Jiidu Games
 
-Free browser games by Jiidu, a game and software developer who values Linux, the open source world and the games of the 90s.
+Free browser games by JP Hakoluoto (Jiidu), a game and software developer who values Linux, the open source world and the games of the 90s.
 
 👉 **[Play the games](https://jiidu.github.io/games/)**
 
