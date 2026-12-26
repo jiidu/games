@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jiidu Games – Free Browser Games by JP Hakoluoto</title>
-<meta name="description" content="Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess, descend in NetHack 4D and play hockey in GnuHL. No install, just play in your browser.">
+<meta name="description" content="Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess, descend in NetHack 4D, play hockey in GnuHL and skate in Spotti. No install, just play in your browser.">
 <link rel="canonical" href="https://jiidu.github.io/games/">
 <meta name="theme-color" content="#2a140a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jiidu Games">
 <meta property="og:title" content="Jiidu Games – Free Browser Games by JP Hakoluoto">
-<meta property="og:description" content="Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess, descend in NetHack 4D and play hockey in GnuHL. No install, just play in your browser.">
+<meta property="og:description" content="Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess, descend in NetHack 4D, play hockey in GnuHL and skate in Spotti. No install, just play in your browser.">
 <meta property="og:url" content="https://jiidu.github.io/games/">
 <meta property="og:image" content="https://jiidu.github.io/games/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   "@type": "WebSite",
   "name": "Jiidu Games",
   "url": "https://jiidu.github.io/games/",
-  "description": "Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess, descend in NetHack 4D and play hockey in GnuHL. No install, just play in your browser.",
+  "description": "Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess, descend in NetHack 4D, play hockey in GnuHL and skate in Spotti. No install, just play in your browser.",
   "inLanguage": "en",
   "author": {
     "@type": "Person",
@@ -182,6 +182,7 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: calc(0.75 * va
       <button type="button" class="icon" data-win="w-lokichess"><img src="img/lokichess.webp" alt="" width="48" height="30"><span>LokiChess</span></button>
       <button type="button" class="icon" data-win="w-nethack4d"><img src="img/nethack4d.webp" alt="" width="48" height="30"><span>NetHack 4D</span></button>
       <button type="button" class="icon" data-win="w-gnuhl"><img src="img/gnuhl.webp" alt="" width="48" height="30"><span>GnuHL</span></button>
+      <button type="button" class="icon" data-win="w-spotti"><img src="img/spotti.webp" alt="" width="48" height="30"><span>Spotti</span></button>
   </nav>
   <!-- Add a game: copy one window <article>, its desktop icon above and its menu item below. Screenshots live in img/, 16:10. -->
   <main class="wins" id="wins">
@@ -285,6 +286,20 @@ Powered by GitHub and Cloudflare.
           </div>
         </div>
       </article>
+      <article class="win" id="w-spotti" data-title="Spotti" aria-labelledby="h-spotti">
+        <div class="bar"><span class="t">spotti &mdash; ~/games</span><span class="ctl"><button type="button" data-act="min" aria-label="Minimise">_</button><button type="button" data-act="max" aria-label="Maximise">&#9633;</button><button type="button" data-act="close" aria-label="Close">&times;</button></span></div>
+        <div class="body">
+          <a class="shot" href="https://jiidu.github.io/spotti/" target="_blank" rel="noopener" aria-label="Play Spotti">
+            <img src="img/spotti.webp" alt="Skater in a red beanie on a noseslide down an orange handrail beside concrete stairs in Spotti" width="960" height="600">
+          </a>
+          <div class="title-row"><h2 id="h-spotti">Spotti</h2><span class="badge">NEW</span></div>
+          <p>Open source 3D skateboarding. Ten stairs and a handrail: flip, grab, slide and watch the replay. For keyboard.</p>
+          <div class="row">
+            <a class="btn play" href="https://jiidu.github.io/spotti/" target="_blank" rel="noopener" aria-label="Play Spotti">./play</a>
+            <a class="btn" href="https://github.com/jiidu/spotti" target="_blank" rel="noopener" aria-label="Spotti source code">git clone</a>
+          </div>
+        </div>
+      </article>
   </main>
 </div>
 
@@ -298,12 +313,13 @@ Powered by GitHub and Cloudflare.
         <li><a href="https://lokichess.com" target="_blank" rel="noopener" role="menuitem">LokiChess</a></li>
         <li><a href="https://jiidu.github.io/nethack-4d/" target="_blank" rel="noopener" role="menuitem">NetHack 4D</a></li>
         <li><a href="https://jiidu.github.io/gnuhl/" target="_blank" rel="noopener" role="menuitem">GnuHL</a></li>
+        <li><a href="https://jiidu.github.io/spotti/" target="_blank" rel="noopener" role="menuitem">Spotti</a></li>
     <li role="presentation"><hr></li>
     <li><button type="button" role="menuitem" data-win="w-readme">README.txt</button></li>
     <li><a href="https://github.com/jiidu" target="_blank" rel="noopener" role="menuitem">Source on GitHub</a></li>
   </ul>
   <div class="tasks" id="tasks"></div>
-  <div class="tray"><a class="ti" href="https://github.com/jiidu" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#e8ece9"><rect x="3" y="1" width="3" height="3"/><rect x="4" y="4" width="1" height="8"/><rect x="3" y="12" width="3" height="3"/><rect x="10" y="3" width="3" height="3"/><rect x="11" y="6" width="1" height="3"/><rect x="5" y="9" width="7" height="1"/></svg></a><a class="ti" href="https://www.cloudflare.com" target="_blank" rel="noopener" title="Served by Cloudflare" aria-label="Served by Cloudflare"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#f38020"><rect x="6" y="3" width="4" height="1"/><rect x="5" y="4" width="6" height="2"/><rect x="10" y="5" width="3" height="1"/><rect x="3" y="6" width="11" height="1"/><rect x="2" y="7" width="13" height="3"/><rect x="3" y="10" width="11" height="1"/><rect x="10" y="8" width="4" height="2" fill="#faae40"/></svg></a><span class="v">v1.6.0</span><time id="clock"></time></div>
+  <div class="tray"><a class="ti" href="https://github.com/jiidu" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#e8ece9"><rect x="3" y="1" width="3" height="3"/><rect x="4" y="4" width="1" height="8"/><rect x="3" y="12" width="3" height="3"/><rect x="10" y="3" width="3" height="3"/><rect x="11" y="6" width="1" height="3"/><rect x="5" y="9" width="7" height="1"/></svg></a><a class="ti" href="https://www.cloudflare.com" target="_blank" rel="noopener" title="Served by Cloudflare" aria-label="Served by Cloudflare"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#f38020"><rect x="6" y="3" width="4" height="1"/><rect x="5" y="4" width="6" height="2"/><rect x="10" y="5" width="3" height="1"/><rect x="3" y="6" width="11" height="1"/><rect x="2" y="7" width="13" height="3"/><rect x="3" y="10" width="11" height="1"/><rect x="10" y="8" width="4" height="2" fill="#faae40"/></svg></a><span class="v">v1.7.0</span><time id="clock"></time></div>
 </div>
 
 <script>

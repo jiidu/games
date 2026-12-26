@@ -14,6 +14,7 @@ Free browser games by Jiidu, a game and software developer who values Linux, the
 | [LokiChess](https://lokichess.com) | Chess with a few twists, with Stockfish analysis | [jiidu/lokichess](https://github.com/jiidu/lokichess) |
 | [NetHack 4D](https://jiidu.github.io/nethack-4d/) | NetHack in 3D, on its way to real time. Early work in progress | [jiidu/nethack-4d](https://github.com/jiidu/nethack-4d) |
 | [GnuHL](https://jiidu.github.io/gnuhl/) | Slow, heavy 2-on-2 open source hockey with pixel art. Early prototype | [jiidu/gnuhl](https://github.com/jiidu/gnuhl) |
+| [Spotti](https://jiidu.github.io/spotti/) | 3D skateboarding on one spot: ten stairs, a handrail and replays | [jiidu/spotti](https://github.com/jiidu/spotti) |
 
 ## About this repository
 
