@@ -3,35 +3,249 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jiidu Games – Free Browser Games by JP Hakoluoto</title>
-<meta name="description" content="Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess, descend in NetHack 4D and play hockey in GnuHL. No install, just play in your browser.">
+<title>Jiidu Games – Free Open Source Browser Games, No Install</title>
+<meta name="description" content="Play free open source browser games: rally, skateboarding, hockey, chess, a nature quiz, archaeology and NetHack in 3D. No install, just press play.">
+<meta name="author" content="JP Hakoluoto">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://jiidu.github.io/games/">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
 <meta name="theme-color" content="#2a140a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jiidu Games">
-<meta property="og:title" content="Jiidu Games – Free Browser Games by JP Hakoluoto">
-<meta property="og:description" content="Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess, descend in NetHack 4D and play hockey in GnuHL. No install, just play in your browser.">
+<meta property="og:title" content="Jiidu Games – Free Open Source Browser Games, No Install">
+<meta property="og:description" content="Rally, skateboarding, hockey, chess, a nature quiz, archaeology and NetHack in 3D. Seven free open source games by JP Hakoluoto, right in your browser.">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://jiidu.github.io/games/">
 <meta property="og:image" content="https://jiidu.github.io/games/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Jiidu Games: a retro Linux desktop with a window for each free browser game">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jiidu Games – Free Open Source Browser Games, No Install">
+<meta name="twitter:description" content="Rally, skateboarding, hockey, chess, a nature quiz, archaeology and NetHack in 3D. Seven free open source games by JP Hakoluoto, right in your browser.">
+<meta name="twitter:image" content="https://jiidu.github.io/games/og.png">
+<meta name="twitter:image:alt" content="Jiidu Games: a retro Linux desktop with a window for each free browser game">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Jiidu Games",
-  "url": "https://jiidu.github.io/games/",
-  "description": "Free browser games by JP Hakoluoto (Jiidu): race in Sisu Rally, learn species in LibreWild, dig in Arkeol, play LokiChess, descend in NetHack 4D and play hockey in GnuHL. No install, just play in your browser.",
-  "inLanguage": "en",
-  "author": {
-    "@type": "Person",
-    "name": "JP Hakoluoto",
-    "alternateName": "Jiidu",
-    "url": "https://github.com/jiidu",
-    "description": "Game and software developer who values Linux, open source and 90s games."
-  }
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://jiidu.github.io/games/#website",
+      "name": "Jiidu Games",
+      "url": "https://jiidu.github.io/games/",
+      "description": "Play free open source browser games: rally, skateboarding, hockey, chess, a nature quiz, archaeology and NetHack in 3D. No install, just press play.",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://jiidu.github.io/games/#author"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "JP Hakoluoto",
+      "alternateName": "Jiidu",
+      "url": "https://github.com/jiidu",
+      "description": "Game and software developer who values Linux, open source and 90s games.",
+      "@id": "https://jiidu.github.io/games/#author"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://jiidu.github.io/games/#page",
+      "url": "https://jiidu.github.io/games/",
+      "name": "Jiidu Games – Free Open Source Browser Games, No Install",
+      "description": "Play free open source browser games: rally, skateboarding, hockey, chess, a nature quiz, archaeology and NetHack in 3D. No install, just press play.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://jiidu.github.io/games/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://jiidu.github.io/games/og.png"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "name": "Free browser games",
+        "numberOfItems": 7,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "VideoGame",
+              "name": "Sisu Rally",
+              "url": "https://sisurally.net",
+              "description": "Finnish gravel rally. Flat out through forest stages, sideways through the corners. Sisu required. Now open source.",
+              "image": "https://jiidu.github.io/games/img/sisurally.webp",
+              "genre": "Racing",
+              "gamePlatform": "Web browser",
+              "applicationCategory": "Game",
+              "operatingSystem": "Any",
+              "isAccessibleForFree": true,
+              "sameAs": "https://github.com/jiidu/sisurally",
+              "author": {
+                "@id": "https://jiidu.github.io/games/#author"
+              },
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "EUR"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "VideoGame",
+              "name": "LibreWild",
+              "url": "https://librewild.org",
+              "description": "An open source nature quiz with real photos and recordings. Learn to recognise birds, mammals, plants, fungi and more.",
+              "image": "https://jiidu.github.io/games/img/librewild.webp",
+              "genre": "Quiz",
+              "gamePlatform": "Web browser",
+              "applicationCategory": "Game",
+              "operatingSystem": "Any",
+              "isAccessibleForFree": true,
+              "sameAs": "https://github.com/jiidu/librewild",
+              "author": {
+                "@id": "https://jiidu.github.io/games/#author"
+              },
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "EUR"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "VideoGame",
+              "name": "Arkeol",
+              "url": "https://jiidu.github.io/arkeol/",
+              "description": "An archaeology game inspired by Spelunky and Minecraft. Dig down and see what's buried.",
+              "image": "https://jiidu.github.io/games/img/arkeol.webp",
+              "genre": "Adventure",
+              "gamePlatform": "Web browser",
+              "applicationCategory": "Game",
+              "operatingSystem": "Any",
+              "isAccessibleForFree": true,
+              "sameAs": "https://github.com/jiidu/arkeol",
+              "author": {
+                "@id": "https://jiidu.github.io/games/#author"
+              },
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "EUR"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "VideoGame",
+              "name": "LokiChess",
+              "url": "https://lokichess.com",
+              "description": "Chess with a few twists. Play in your browser and analyse the game with Stockfish.",
+              "image": "https://jiidu.github.io/games/img/lokichess.webp",
+              "genre": "Chess",
+              "gamePlatform": "Web browser",
+              "applicationCategory": "Game",
+              "operatingSystem": "Any",
+              "isAccessibleForFree": true,
+              "sameAs": "https://github.com/jiidu/lokichess",
+              "author": {
+                "@id": "https://jiidu.github.io/games/#author"
+              },
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "EUR"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "VideoGame",
+              "name": "NetHack 4D",
+              "url": "https://jiidu.github.io/nethack-4d/",
+              "description": "NetHack where the fourth dimension is time: the classic roguelike in 3D, on its way to real time. An early work in progress, based on NetHack 3D.",
+              "image": "https://jiidu.github.io/games/img/nethack4d.webp",
+              "genre": "Roguelike",
+              "gamePlatform": "Web browser",
+              "applicationCategory": "Game",
+              "operatingSystem": "Any",
+              "isAccessibleForFree": true,
+              "sameAs": "https://github.com/jiidu/nethack-4d",
+              "author": {
+                "@id": "https://jiidu.github.io/games/#author"
+              },
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "EUR"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "VideoGame",
+              "name": "GnuHL",
+              "url": "https://jiidu.github.io/gnuhl/",
+              "description": "Open source 2-on-2 hockey in 16-bit pixel art. Slow, heavy and violent. An early prototype, for keyboard and mouse.",
+              "image": "https://jiidu.github.io/games/img/gnuhl.webp",
+              "genre": "Sports",
+              "gamePlatform": "Web browser",
+              "applicationCategory": "Game",
+              "operatingSystem": "Any",
+              "isAccessibleForFree": true,
+              "sameAs": "https://github.com/jiidu/gnuhl",
+              "author": {
+                "@id": "https://jiidu.github.io/games/#author"
+              },
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "EUR"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "item": {
+              "@type": "VideoGame",
+              "name": "Spotti",
+              "url": "https://jiidu.github.io/spotti/",
+              "description": "Open source 3D skateboarding. Ten stairs and a handrail: flip, grab, slide and watch the replay. For keyboard.",
+              "image": "https://jiidu.github.io/games/img/spotti.webp",
+              "genre": "Sports",
+              "gamePlatform": "Web browser",
+              "applicationCategory": "Game",
+              "operatingSystem": "Any",
+              "isAccessibleForFree": true,
+              "sameAs": "https://github.com/jiidu/spotti",
+              "author": {
+                "@id": "https://jiidu.github.io/games/#author"
+              },
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "EUR"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
 }
 </script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -182,8 +396,10 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: calc(0.75 * va
       <button type="button" class="icon" data-win="w-lokichess"><img src="img/lokichess.webp" alt="" width="48" height="30"><span>LokiChess</span></button>
       <button type="button" class="icon" data-win="w-nethack4d"><img src="img/nethack4d.webp" alt="" width="48" height="30"><span>NetHack 4D</span></button>
       <button type="button" class="icon" data-win="w-gnuhl"><img src="img/gnuhl.webp" alt="" width="48" height="30"><span>GnuHL</span></button>
+      <button type="button" class="icon" data-win="w-spotti"><img src="img/spotti.webp" alt="" width="48" height="30"><span>Spotti</span></button>
   </nav>
-  <!-- Add a game: copy one window <article>, its desktop icon above and its menu item below. Screenshots live in img/, 16:10. -->
+  <!-- Add a game: copy one window <article>, its desktop icon above and its menu item below. Screenshots live in img/, 16:10.
+       Add it to the structured data and the descriptions in <head> too. -->
   <main class="wins" id="wins">
       <article class="win readme" id="w-readme" data-title="Jiidu Games" aria-labelledby="h-readme">
         <canvas class="penguin" id="penguin" width="16" height="20" aria-hidden="true"></canvas>
@@ -285,6 +501,20 @@ Powered by GitHub and Cloudflare.
           </div>
         </div>
       </article>
+      <article class="win" id="w-spotti" data-title="Spotti" aria-labelledby="h-spotti">
+        <div class="bar"><span class="t">spotti &mdash; ~/games</span><span class="ctl"><button type="button" data-act="min" aria-label="Minimise">_</button><button type="button" data-act="max" aria-label="Maximise">&#9633;</button><button type="button" data-act="close" aria-label="Close">&times;</button></span></div>
+        <div class="body">
+          <a class="shot" href="https://jiidu.github.io/spotti/" target="_blank" rel="noopener" aria-label="Play Spotti">
+            <img src="img/spotti.webp" alt="Skater in a red beanie on a noseslide down an orange handrail beside concrete stairs in Spotti" width="960" height="600">
+          </a>
+          <div class="title-row"><h2 id="h-spotti">Spotti</h2><span class="badge">NEW</span></div>
+          <p>Open source 3D skateboarding. Ten stairs and a handrail: flip, grab, slide and watch the replay. For keyboard.</p>
+          <div class="row">
+            <a class="btn play" href="https://jiidu.github.io/spotti/" target="_blank" rel="noopener" aria-label="Play Spotti">./play</a>
+            <a class="btn" href="https://github.com/jiidu/spotti" target="_blank" rel="noopener" aria-label="Spotti source code">git clone</a>
+          </div>
+        </div>
+      </article>
   </main>
 </div>
 
@@ -298,12 +528,13 @@ Powered by GitHub and Cloudflare.
         <li><a href="https://lokichess.com" target="_blank" rel="noopener" role="menuitem">LokiChess</a></li>
         <li><a href="https://jiidu.github.io/nethack-4d/" target="_blank" rel="noopener" role="menuitem">NetHack 4D</a></li>
         <li><a href="https://jiidu.github.io/gnuhl/" target="_blank" rel="noopener" role="menuitem">GnuHL</a></li>
+        <li><a href="https://jiidu.github.io/spotti/" target="_blank" rel="noopener" role="menuitem">Spotti</a></li>
     <li role="presentation"><hr></li>
     <li><button type="button" role="menuitem" data-win="w-readme">README.txt</button></li>
     <li><a href="https://github.com/jiidu" target="_blank" rel="noopener" role="menuitem">Source on GitHub</a></li>
   </ul>
   <div class="tasks" id="tasks"></div>
-  <div class="tray"><a class="ti" href="https://github.com/jiidu" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#e8ece9"><rect x="3" y="1" width="3" height="3"/><rect x="4" y="4" width="1" height="8"/><rect x="3" y="12" width="3" height="3"/><rect x="10" y="3" width="3" height="3"/><rect x="11" y="6" width="1" height="3"/><rect x="5" y="9" width="7" height="1"/></svg></a><a class="ti" href="https://www.cloudflare.com" target="_blank" rel="noopener" title="Served by Cloudflare" aria-label="Served by Cloudflare"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#f38020"><rect x="6" y="3" width="4" height="1"/><rect x="5" y="4" width="6" height="2"/><rect x="10" y="5" width="3" height="1"/><rect x="3" y="6" width="11" height="1"/><rect x="2" y="7" width="13" height="3"/><rect x="3" y="10" width="11" height="1"/><rect x="10" y="8" width="4" height="2" fill="#faae40"/></svg></a><span class="v">v1.6.0</span><time id="clock"></time></div>
+  <div class="tray"><a class="ti" href="https://github.com/jiidu" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#e8ece9"><rect x="3" y="1" width="3" height="3"/><rect x="4" y="4" width="1" height="8"/><rect x="3" y="12" width="3" height="3"/><rect x="10" y="3" width="3" height="3"/><rect x="11" y="6" width="1" height="3"/><rect x="5" y="9" width="7" height="1"/></svg></a><a class="ti" href="https://www.cloudflare.com" target="_blank" rel="noopener" title="Served by Cloudflare" aria-label="Served by Cloudflare"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#f38020"><rect x="6" y="3" width="4" height="1"/><rect x="5" y="4" width="6" height="2"/><rect x="10" y="5" width="3" height="1"/><rect x="3" y="6" width="11" height="1"/><rect x="2" y="7" width="13" height="3"/><rect x="3" y="10" width="11" height="1"/><rect x="10" y="8" width="4" height="2" fill="#faae40"/></svg></a><span class="v">v1.7.0</span><time id="clock"></time></div>
 </div>
 
 <script>
