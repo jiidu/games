@@ -1,4 +1,4 @@
-# Jiidu Games
+# Jiidusoft Games
 
 Free browser games by JP Hakoluoto (Jiidu), a game and software developer who values Linux, the open source world and the games of the 90s.
 
@@ -15,6 +15,8 @@ Free browser games by JP Hakoluoto (Jiidu), a game and software developer who va
 | [NetHack 4D](https://jiidu.github.io/nethack-4d/) | NetHack in 3D, on its way to real time. Early work in progress | [jiidu/nethack-4d](https://github.com/jiidu/nethack-4d) |
 | [GnuHL](https://jiidu.github.io/gnuhl/) | Slow, heavy 2-on-2 open source hockey with pixel art. Early prototype | [jiidu/gnuhl](https://github.com/jiidu/gnuhl) |
 | [Spotti](https://jiidu.github.io/spotti/) | 3D skateboarding on one spot: ten stairs, a handrail and replays | [jiidu/spotti](https://github.com/jiidu/spotti) |
+
+The `software` folder on the desktop leads to [Jiidusoft](https://jiidu.github.io/software/), the page for my other programs.
 
 ## About this repository
 
