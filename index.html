@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>JP Hakoluoto – Free Open Source Browser Games | jiidusoft</title>
-<meta name="description" content="Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology and NetHack in 3D. No install, just play.">
+<meta name="description" content="Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D and ReTux. No install, just play.">
 <meta name="author" content="JP Hakoluoto">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="author" href="https://github.com/jiidu">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="jiidusoft">
 <meta property="og:title" content="JP Hakoluoto – Free Open Source Browser Games | jiidusoft">
-<meta property="og:description" content="JP Hakoluoto makes free open source games you play right in your browser: rally, skateboarding, hockey, chess, a nature quiz, archaeology and NetHack in 3D.">
+<meta property="og:description" content="JP Hakoluoto makes free open source games you play right in your browser: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D and ReTux.">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://jiidu.github.io/games/">
 <meta property="og:image" content="https://jiidu.github.io/games/og.png">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="jiidusoft by JP Hakoluoto: a retro Linux desktop with a window for each free browser game">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="JP Hakoluoto – Free Open Source Browser Games | jiidusoft">
-<meta name="twitter:description" content="JP Hakoluoto makes free open source games you play right in your browser: rally, skateboarding, hockey, chess, a nature quiz, archaeology and NetHack in 3D.">
+<meta name="twitter:description" content="JP Hakoluoto makes free open source games you play right in your browser: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D and ReTux.">
 <meta name="twitter:image" content="https://jiidu.github.io/games/og.png">
 <meta name="twitter:image:alt" content="jiidusoft by JP Hakoluoto: a retro Linux desktop with a window for each free browser game">
 <script type="application/ld+json">
@@ -35,7 +35,7 @@
       "@id": "https://jiidu.github.io/games/#website",
       "name": "jiidusoft",
       "url": "https://jiidu.github.io/games/",
-      "description": "Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology and NetHack in 3D. No install, just play.",
+      "description": "Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D and ReTux. No install, just play.",
       "inLanguage": "en",
       "author": {
         "@id": "https://jiidu.github.io/games/#author"
@@ -74,7 +74,7 @@
       "@id": "https://jiidu.github.io/games/#page",
       "url": "https://jiidu.github.io/games/",
       "name": "JP Hakoluoto – Free Open Source Browser Games | jiidusoft",
-      "description": "Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology and NetHack in 3D. No install, just play.",
+      "description": "Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D and ReTux. No install, just play.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://jiidu.github.io/games/#website"
@@ -86,7 +86,7 @@
       "mainEntity": {
         "@type": "ItemList",
         "name": "Free browser games",
-        "numberOfItems": 7,
+        "numberOfItems": 8,
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -262,6 +262,35 @@
                 "priceCurrency": "EUR"
               }
             }
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "item": {
+              "@type": "VideoGame",
+              "name": "ReTux",
+              "url": "https://jiidu.github.io/retux-web/",
+              "description": "Tux the penguin runs and jumps through snowy levels. The open source platformer by The Diligent Circle, ported to the browser.",
+              "image": "https://jiidu.github.io/games/img/retux.webp",
+              "genre": "Platformer",
+              "gamePlatform": "Web browser",
+              "applicationCategory": "Game",
+              "operatingSystem": "Any",
+              "isAccessibleForFree": true,
+              "sameAs": "https://github.com/jiidu/retux-web",
+              "author": {
+                "@type": "Organization",
+                "name": "The Diligent Circle"
+              },
+              "contributor": {
+                "@id": "https://jiidu.github.io/games/#author"
+              },
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "EUR"
+              }
+            }
           }
         ]
       },
@@ -325,7 +354,7 @@ a.icon { text-decoration: none; }
 .icon .dir::before { content: ""; position: absolute; left: -1px; bottom: 100%; width: 18px; height: 5px; background: #d99a2b; border: 1px solid #7a5210; border-bottom: 0; }
 
 /* Windows */
-.wins { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 18px; width: 100%; max-width: 84rem; margin: 0 auto; padding-top: 58px; align-content: start; align-items: start; --u: 16px; --ar: 16 / 9; }
+.wins { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 18px; width: 100%; max-width: 105rem; margin: 0 auto; padding-top: 58px; align-content: start; align-items: start; --u: 16px; --ar: 16 / 9; }
 .win { position: relative; background: var(--win); display: flex; flex-direction: column; min-width: 0;
   border: 2px solid; border-color: var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi);
   box-shadow: 1px 1px 0 #000, 8px 10px 0 rgba(0, 0, 0, .35); }
@@ -400,11 +429,15 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: calc(0.75 * va
 .menu hr { border: 0; border-top: 1px solid var(--win-lo); border-bottom: 1px solid var(--win-hi); margin: 4px 2px; }
 
 /* Low desktops: the icons move closer together, so the last one stays above the taskbar */
-@media (max-height: 820px) {
+@media (max-height: 900px) {
   .icons { gap: 6px; }
 }
-@media (max-height: 740px) {
+@media (max-height: 800px) {
   .icons { gap: 2px; }
+}
+@media (max-height: 740px) {
+  .icons { gap: 0; }
+  .icon { padding: 1px 2px; }
 }
 /* Small screens: a plain stack of windows, no dragging */
 @media (max-width: 899px), (max-height: 680px) {
@@ -438,6 +471,7 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: calc(0.75 * va
       <button type="button" class="icon" data-win="w-nethack4d"><img src="img/nethack4d.webp" alt="" width="48" height="30"><span>NetHack 4D</span></button>
       <button type="button" class="icon" data-win="w-gnuhl"><img src="img/gnuhl.webp" alt="" width="48" height="30"><span>GnuHL</span></button>
       <button type="button" class="icon" data-win="w-spotti"><img src="img/spotti.webp" alt="" width="48" height="30"><span>Spotti</span></button>
+      <button type="button" class="icon" data-win="w-retux"><img src="img/retux.webp" alt="" width="48" height="30"><span>ReTux</span></button>
       <a class="icon github" href="https://github.com/jiidu" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
       <a class="icon folder" href="https://jiidu.github.io/software/"><span class="dir" aria-hidden="true"></span><span>software</span></a>
   </nav>
@@ -558,6 +592,20 @@ Powered by GitHub and Cloudflare.
           </div>
         </div>
       </article>
+      <article class="win" id="w-retux" data-title="ReTux" aria-labelledby="h-retux">
+        <div class="bar"><span class="t">retux &mdash; ~/games</span><span class="ctl"><button type="button" data-act="min" aria-label="Minimise">_</button><button type="button" data-act="max" aria-label="Maximise">&#9633;</button><button type="button" data-act="close" aria-label="Close">&times;</button></span></div>
+        <div class="body">
+          <a class="shot" href="https://jiidu.github.io/retux-web/" target="_blank" rel="noopener" aria-label="Play ReTux">
+            <img src="img/retux.webp" alt="Tux the penguin jumping over blocks and a snowball enemy in a snowy level of ReTux" width="960" height="600">
+          </a>
+          <div class="title-row"><h2 id="h-retux">ReTux</h2><span class="badge">NEW</span></div>
+          <p>Tux the penguin runs and jumps through snowy levels. The open source platformer by The Diligent Circle, ported to the browser.</p>
+          <div class="row">
+            <a class="btn play" href="https://jiidu.github.io/retux-web/" target="_blank" rel="noopener" aria-label="Play ReTux">./play</a>
+            <a class="btn" href="https://github.com/jiidu/retux-web" target="_blank" rel="noopener" aria-label="ReTux source code">git clone</a>
+          </div>
+        </div>
+      </article>
   </main>
 </div>
 
@@ -572,6 +620,7 @@ Powered by GitHub and Cloudflare.
         <li><a href="https://jiidu.github.io/nethack-4d/" target="_blank" rel="noopener" role="menuitem">NetHack 4D</a></li>
         <li><a href="https://jiidu.github.io/gnuhl/" target="_blank" rel="noopener" role="menuitem">GnuHL</a></li>
         <li><a href="https://jiidu.github.io/spotti/" target="_blank" rel="noopener" role="menuitem">Spotti</a></li>
+        <li><a href="https://jiidu.github.io/retux-web/" target="_blank" rel="noopener" role="menuitem">ReTux</a></li>
     <li role="presentation"><hr></li>
     <li><a href="https://jiidu.github.io/software/" role="menuitem">software/</a></li>
     <li><button type="button" role="menuitem" data-win="w-readme">README.txt</button></li>
@@ -698,12 +747,19 @@ document.getElementById("count").textContent = `${document.querySelectorAll(".wi
     if (small.matches || wins.classList.contains("free")) return;
     const desk = wins.parentElement, cs = getComputedStyle(desk);
     const room = desk.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 10;
-    for (let i = 0; i <= 10; i++) {
-      wins.style.setProperty("--u", `${16 - 0.4 * i}px`); wins.style.setProperty("--ar", `${16 / 9 + 0.05 * i}`);
+    // smaller text and flatter pictures first
+    for (let i = 0; i <= 14; i++) {
+      wins.style.setProperty("--u", `${16 - 0.4 * i}px`); wins.style.setProperty("--ar", `${16 / 9 + 0.09 * i}`);
       if (wins.offsetHeight <= room) return;
     }
-    let w = wins.offsetWidth;
-    for (let i = 0; i < 30 && wins.offsetHeight > room && w > 760; i++) { w *= 0.96; wins.style.maxWidth = `${w}px`; }
+    // then narrower windows, but only while that helps: in a narrow one the text takes more lines
+    let best = wins.offsetHeight;
+    for (let w = wins.offsetWidth * 0.96; best > room && w > 760; w *= 0.96) {
+      const before = wins.style.maxWidth;
+      wins.style.maxWidth = `${w}px`;
+      if (wins.offsetHeight >= best) { wins.style.maxWidth = before; return; }
+      best = wins.offsetHeight;
+    }
   }
   fit(); document.fonts && document.fonts.ready.then(fit);
   addEventListener("resize", () => {
