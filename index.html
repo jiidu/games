@@ -377,8 +377,12 @@ button { font: inherit; color: inherit; }
 
 /* GitHub and the folder are links to other pages; the folder looks like a folder and not like a game */
 a.icon { text-decoration: none; }
-/* on the wallpaper, not in a window: light text in both themes */
+/* on the wallpaper, not in a window: light text in both themes, dark on a light wallpaper */
 .icon { color: #e8ece9; }
+:root[data-wallpaper-tone="light"] .icon { color: #1f221e; }
+:root[data-wallpaper-tone="light"] .icon span:last-child { text-shadow: 1px 1px 0 #fff; }
+.icon:hover span:last-child, .icon:focus-visible span:last-child,
+:root[data-wallpaper-tone="light"] .icon:hover span:last-child, :root[data-wallpaper-tone="light"] .icon:focus-visible span:last-child { color: #fff; text-shadow: 1px 1px 0 #000; }
 .icon .dir { position: relative; width: 40px; height: 26px; margin-top: 6px; background: linear-gradient(#f0c860, #d99a2b); border: 1px solid #7a5210; box-shadow: 2px 2px 0 #000; }
 .icon .dir::before { content: ""; position: absolute; left: -1px; bottom: 100%; width: 18px; height: 5px; background: #d99a2b; border: 1px solid #7a5210; border-bottom: 0; }
 
