@@ -15,11 +15,14 @@ Free browser games by JP Hakoluoto (Jiidu), a game and software developer who va
 | [NetHack 4D](https://jiidu.github.io/nethack-4d/) | NetHack in 3D, on its way to real time. Early work in progress | [jiidu/nethack-4d](https://github.com/jiidu/nethack-4d) |
 | [GnuHL](https://jiidu.github.io/gnuhl/) | Slow, heavy 2-on-2 open source hockey with pixel art. Early prototype | [jiidu/gnuhl](https://github.com/jiidu/gnuhl) |
 | [Spotti](https://jiidu.github.io/spotti/) | 3D skateboarding on one spot: ten stairs, a handrail and replays | [jiidu/spotti](https://github.com/jiidu/spotti) |
+| [ReTux-web](https://jiidu.github.io/retux-web/) | The open source penguin platformer by The Diligent Circle, ported to the browser | [jiidu/retux-web](https://github.com/jiidu/retux-web) |
 
 The `software` folder on the desktop leads to [the software page](https://jiidu.github.io/software/).
 
 ## About this repository
 
 This repository holds the page that lists the games. It is a single static page with no build step: open `index.html` in a browser to see it.
+
+The theme (dark or light) and the memory of the choices are in `js/settings.js`, and the wallpapers are drawn in `js/wallpaper.js`. Both files are the same in [jiidu/software](https://github.com/jiidu/software), so copy a change there too. To add one, write a function that draws it and add it to the `WALLPAPERS` list.
 
 To add a game, copy one `<article>` block in `index.html`, edit it, and put a 16:10 screenshot in `img/`. Add the game to the structured data and the descriptions in `<head>` too, and update the date in `sitemap.xml`.

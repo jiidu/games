@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>JP Hakoluoto – Free Open Source Browser Games | jiidusoft</title>
-<meta name="description" content="Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology and NetHack in 3D. No install, just play.">
+<meta name="description" content="Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D and ReTux. No install, just play.">
 <meta name="author" content="JP Hakoluoto">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="author" href="https://github.com/jiidu">
 <link rel="canonical" href="https://jiidu.github.io/games/">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
-<meta name="theme-color" content="#2a140a">
+<meta name="theme-color" content="#04203f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="jiidusoft">
 <meta property="og:title" content="JP Hakoluoto – Free Open Source Browser Games | jiidusoft">
-<meta property="og:description" content="JP Hakoluoto makes free open source games you play right in your browser: rally, skateboarding, hockey, chess, a nature quiz, archaeology and NetHack in 3D.">
+<meta property="og:description" content="JP Hakoluoto makes free open source games you play right in your browser: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D and ReTux.">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://jiidu.github.io/games/">
 <meta property="og:image" content="https://jiidu.github.io/games/og.png">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="jiidusoft by JP Hakoluoto: a retro Linux desktop with a window for each free browser game">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="JP Hakoluoto – Free Open Source Browser Games | jiidusoft">
-<meta name="twitter:description" content="JP Hakoluoto makes free open source games you play right in your browser: rally, skateboarding, hockey, chess, a nature quiz, archaeology and NetHack in 3D.">
+<meta name="twitter:description" content="JP Hakoluoto makes free open source games you play right in your browser: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D and ReTux.">
 <meta name="twitter:image" content="https://jiidu.github.io/games/og.png">
 <meta name="twitter:image:alt" content="jiidusoft by JP Hakoluoto: a retro Linux desktop with a window for each free browser game">
 <script type="application/ld+json">
@@ -35,7 +35,7 @@
       "@id": "https://jiidu.github.io/games/#website",
       "name": "jiidusoft",
       "url": "https://jiidu.github.io/games/",
-      "description": "Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology and NetHack in 3D. No install, just play.",
+      "description": "Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D and ReTux. No install, just play.",
       "inLanguage": "en",
       "author": {
         "@id": "https://jiidu.github.io/games/#author"
@@ -74,7 +74,7 @@
       "@id": "https://jiidu.github.io/games/#page",
       "url": "https://jiidu.github.io/games/",
       "name": "JP Hakoluoto – Free Open Source Browser Games | jiidusoft",
-      "description": "Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology and NetHack in 3D. No install, just play.",
+      "description": "Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D and ReTux. No install, just play.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://jiidu.github.io/games/#website"
@@ -86,7 +86,7 @@
       "mainEntity": {
         "@type": "ItemList",
         "name": "Free browser games",
-        "numberOfItems": 7,
+        "numberOfItems": 8,
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -262,6 +262,35 @@
                 "priceCurrency": "EUR"
               }
             }
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "item": {
+              "@type": "VideoGame",
+              "name": "ReTux-web",
+              "url": "https://jiidu.github.io/retux-web/",
+              "description": "Tux the penguin runs and jumps through snowy levels. The open source platformer by The Diligent Circle, ported to the browser.",
+              "image": "https://jiidu.github.io/games/img/retux.webp",
+              "genre": "Platformer",
+              "gamePlatform": "Web browser",
+              "applicationCategory": "Game",
+              "operatingSystem": "Any",
+              "isAccessibleForFree": true,
+              "sameAs": "https://github.com/jiidu/retux-web",
+              "author": {
+                "@type": "Organization",
+                "name": "The Diligent Circle"
+              },
+              "contributor": {
+                "@id": "https://jiidu.github.io/games/#author"
+              },
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "EUR"
+              }
+            }
           }
         ]
       },
@@ -281,19 +310,46 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<script src="js/settings.js"></script>
 <style>
-/* A retro Linux desktop: warm brown and orange wallpaper, one window per game, a taskbar. */
+/* A retro Linux desktop: changeable wallpapers and themes, one window per game, a taskbar. */
 :root {
-  --desk: #2a140a;
+  --desk: #04203f;
   --win: #1c1f26; --win-hi: #4a5162; --win-lo: #050608;
   --face: #262a33;
   --fg: #e8ece9; --dim: #b4bdb6; --mute: #8b958e;
   --green: #4fd869; --green-lo: #14602a;
   --gold: #d9c25a;
+  --title: #9fd8ab; --screen: #0b0c0f; --pressed: #14171d; --hover: #303540;
+  --bar-from: #2a2e38; --bar-to: #3a3f4c; --bar-active: #3fbf5a; --badge-line: #8a7a34; --heading-shadow: #0c3d1a; --outline: #000;
   --font-pixel: "Press Start 2P", "Courier New", monospace;
   --font-term: "VT323", "Courier New", monospace;
   --task: 36px;
   color-scheme: dark;
+}
+/* The light theme: the beige and white of the desktops of around 2008 */
+:root[data-theme='light'] {
+  --win: #e9e5dc;
+  --win-hi: #ffffff;
+  --win-lo: #8a8577;
+  --face: #dedacf;
+  --fg: #1f221e;
+  --dim: #3f453d;
+  --mute: #5a5f55;
+  --green: #14702c;
+  --green-lo: #27793b;
+  --gold: #6f5600;
+  --title: #1c6b33;
+  --screen: #fbfaf5;
+  --pressed: #cbc6b8;
+  --hover: #f3f0e9;
+  --bar-from: #cdc8bb;
+  --bar-to: #dcd7cb;
+  --bar-active: #3a9250;
+  --badge-line: #a08b3c;
+  --heading-shadow: #c3dbc7;
+  --outline: #6d6859;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--desk); }
@@ -321,21 +377,23 @@ button { font: inherit; color: inherit; }
 
 /* GitHub and the folder are links to other pages; the folder looks like a folder and not like a game */
 a.icon { text-decoration: none; }
+/* on the wallpaper, not in a window: light text in both themes */
+.icon { color: #e8ece9; }
 .icon .dir { position: relative; width: 40px; height: 26px; margin-top: 6px; background: linear-gradient(#f0c860, #d99a2b); border: 1px solid #7a5210; box-shadow: 2px 2px 0 #000; }
 .icon .dir::before { content: ""; position: absolute; left: -1px; bottom: 100%; width: 18px; height: 5px; background: #d99a2b; border: 1px solid #7a5210; border-bottom: 0; }
 
 /* Windows */
-.wins { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 18px; width: 100%; max-width: 84rem; margin: 0 auto; padding-top: 58px; align-content: start; align-items: start; --u: 16px; --ar: 16 / 9; }
+.wins { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 18px; width: 100%; max-width: 105rem; margin: 0 auto; padding-top: 58px; align-content: start; align-items: start; --u: 16px; --ar: 16 / 9; }
 .win { position: relative; background: var(--win); display: flex; flex-direction: column; min-width: 0;
   border: 2px solid; border-color: var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi);
-  box-shadow: 1px 1px 0 #000, 8px 10px 0 rgba(0, 0, 0, .35); }
+  box-shadow: 1px 1px 0 var(--outline), 8px 10px 0 rgba(0, 0, 0, .35); }
 .win[hidden] { display: none; }
 .wins.free .win { position: absolute; margin: 0; }
 .win.max { position: fixed !important; left: 0 !important; top: 0 !important; width: 100% !important; height: calc(100dvh - var(--task)); z-index: 900 !important; }
 .win.max .body { overflow: auto; }
-.bar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 3px 0 8px; background: linear-gradient(90deg, #2a2e38, #3a3f4c); color: var(--mute);
+.bar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 3px 0 8px; background: linear-gradient(90deg, var(--bar-from), var(--bar-to)); color: var(--mute);
   font-size: calc(1.15 * var(--u)); cursor: grab; user-select: none; touch-action: none; }
-.win.active .bar { background: linear-gradient(90deg, var(--green-lo), #3fbf5a); color: #fff; }
+.win.active .bar { background: linear-gradient(90deg, var(--green-lo), var(--bar-active)); color: #fff; }
 .bar:active { cursor: grabbing; }
 .bar .t { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ctl { display: flex; gap: 2px; }
@@ -347,22 +405,22 @@ a.icon { text-decoration: none; }
 .shot img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .shot:hover img { filter: brightness(1.12); }
 .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; }
-h2 { font-family: var(--font-pixel); font-weight: 400; font-size: calc(0.75 * var(--u)); line-height: 1.3; margin: 2px 0 0; color: #9fd8ab; }
-.badge { font-family: var(--font-pixel); font-size: calc(0.5 * var(--u)); line-height: 1; color: var(--gold); border: 1px solid #8a7a34; padding: .22rem .3rem; }
+h2 { font-family: var(--font-pixel); font-weight: 400; font-size: calc(0.75 * var(--u)); line-height: 1.3; margin: 2px 0 0; color: var(--title); }
+.badge { font-family: var(--font-pixel); font-size: calc(0.5 * var(--u)); line-height: 1; color: var(--gold); border: 1px solid var(--badge-line); padding: .22rem .3rem; }
 .body p { margin: 0; color: var(--dim); font-size: calc(1.2 * var(--u)); line-height: 1.1; }
 .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .btn { display: inline-block; padding: 0 .7rem; background: var(--face); text-decoration: none; font-size: calc(1.25 * var(--u));
   border: 2px solid; border-color: var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi); }
 .btn:active { border-color: var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo); }
 .btn.play { color: var(--green); }
-.btn:hover { background: #303540; }
+.btn:hover { background: var(--hover); }
 .note { font-size: 1.05rem; color: var(--mute); }
 
 /* README window: first, the same size as the others; the penguin stands on it in the space above the first row */
-.readme h1 { margin: 2px 0 0; font-family: var(--font-pixel); font-weight: 400; font-size: calc(1 * var(--u)); line-height: 1.3; color: var(--green); text-shadow: 2px 2px 0 #0c3d1a; }
+.readme h1 { margin: 2px 0 0; font-family: var(--font-pixel); font-weight: 400; font-size: calc(1 * var(--u)); line-height: 1.3; color: var(--green); text-shadow: 2px 2px 0 var(--heading-shadow); }
 .readme .sub { margin: 0 0 4px; color: var(--fg); font-size: calc(1.3 * var(--u)); }
 .readme .body { font-size: calc(1.25 * var(--u)); }
-.readme pre { margin: 0; font: inherit; white-space: pre-wrap; color: var(--dim); background: #0b0c0f; padding: 8px 10px;
+.readme pre { margin: 0; font: inherit; white-space: pre-wrap; color: var(--dim); background: var(--screen); padding: 8px 10px;
   border: 2px solid; border-color: var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo); }
 .readme pre b { color: var(--green); font-weight: 400; }
 .penguin { position: absolute; right: 48px; bottom: 100%; width: 48px; height: 60px; image-rendering: pixelated; cursor: grab; transform-origin: 50% 100%; touch-action: none; }
@@ -377,7 +435,7 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: calc(0.75 * va
   border-top: 2px solid var(--win-hi); }
 .task > button, .tasks button { height: 28px; padding: 0 10px; background: var(--face); cursor: pointer; display: flex; align-items: center; gap: 6px;
   border: 2px solid; border-color: var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi); font-size: 1.15rem; white-space: nowrap; }
-.task > button[aria-expanded="true"], .tasks button.on { border-color: var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo); background: #14171d; }
+.task > button[aria-expanded="true"], .tasks button.on { border-color: var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo); background: var(--pressed); }
 .start { font-family: var(--font-pixel); font-size: .6rem !important; color: var(--green); }
 .start i { width: 14px; height: 16px; background: radial-gradient(circle at 50% 62%, #f2f2ea 0 36%, transparent 37%), radial-gradient(circle at 50% 50%, #23232e 0 70%, transparent 71%); }
 .tasks { flex: 1; display: flex; gap: 4px; min-width: 0; overflow: hidden; }
@@ -389,22 +447,31 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: calc(0.75 * va
 /* tray icons: what every game runs on */
 .tray .ti { display: flex; align-items: center; height: 22px; padding: 0 3px; }
 .tray .ti svg { width: 16px; height: 16px; shape-rendering: crispEdges; }
-.tray .ti:hover { background: var(--green-lo); }
+.tray button.ti { background: none; border: 0; cursor: pointer; }
+.tray .ti:hover { background: var(--green-lo); color: #fff; }
 .tray .ti + .ti { margin-left: -8px; }
 .menu { position: absolute; left: 4px; bottom: calc(100% + 2px); min-width: 220px; margin: 0; padding: 4px; list-style: none; background: var(--win);
+  max-height: calc(100dvh - var(--task) - 8px); overflow-y: auto;
   border: 2px solid; border-color: var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi); box-shadow: 4px 4px 0 rgba(0,0,0,.45); }
 .menu[hidden] { display: none; }
 .menu li > a, .menu li > button { display: block; width: 100%; text-align: left; padding: 3px 10px; text-decoration: none; background: none; border: 0; cursor: pointer; font-size: 1.25rem; }
 .menu li > a:hover, .menu li > button:hover, .menu li > a:focus-visible, .menu li > button:focus-visible { background: var(--green-lo); color: #fff; }
+.menu [role="menuitemradio"]::before { content: "( ) "; white-space: pre; color: var(--mute); }
+.menu [aria-checked="true"]::before { content: "(*) "; color: var(--green); }
+.menu [role="menuitemradio"]:hover::before, .menu [role="menuitemradio"]:focus-visible::before { color: inherit; }
 .menu .head { font-family: var(--font-pixel); font-size: .55rem; color: var(--green); padding: 6px 10px 8px; }
 .menu hr { border: 0; border-top: 1px solid var(--win-lo); border-bottom: 1px solid var(--win-hi); margin: 4px 2px; }
 
 /* Low desktops: the icons move closer together, so the last one stays above the taskbar */
-@media (max-height: 820px) {
+@media (max-height: 900px) {
   .icons { gap: 6px; }
 }
-@media (max-height: 740px) {
+@media (max-height: 800px) {
   .icons { gap: 2px; }
+}
+@media (max-height: 740px) {
+  .icons { gap: 0; }
+  .icon { padding: 1px 2px; }
 }
 /* Small screens: a plain stack of windows, no dragging */
 @media (max-width: 899px), (max-height: 680px) {
@@ -438,6 +505,7 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: calc(0.75 * va
       <button type="button" class="icon" data-win="w-nethack4d"><img src="img/nethack4d.webp" alt="" width="48" height="30"><span>NetHack 4D</span></button>
       <button type="button" class="icon" data-win="w-gnuhl"><img src="img/gnuhl.webp" alt="" width="48" height="30"><span>GnuHL</span></button>
       <button type="button" class="icon" data-win="w-spotti"><img src="img/spotti.webp" alt="" width="48" height="30"><span>Spotti</span></button>
+      <button type="button" class="icon" data-win="w-retux"><img src="img/retux.webp" alt="" width="48" height="30"><span>ReTux-web</span></button>
       <a class="icon github" href="https://github.com/jiidu" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
       <a class="icon folder" href="https://jiidu.github.io/software/"><span class="dir" aria-hidden="true"></span><span>software</span></a>
   </nav>
@@ -558,6 +626,20 @@ Powered by GitHub and Cloudflare.
           </div>
         </div>
       </article>
+      <article class="win" id="w-retux" data-title="ReTux-web" aria-labelledby="h-retux">
+        <div class="bar"><span class="t">retux-web &mdash; ~/games</span><span class="ctl"><button type="button" data-act="min" aria-label="Minimise">_</button><button type="button" data-act="max" aria-label="Maximise">&#9633;</button><button type="button" data-act="close" aria-label="Close">&times;</button></span></div>
+        <div class="body">
+          <a class="shot" href="https://jiidu.github.io/retux-web/" target="_blank" rel="noopener" aria-label="Play ReTux-web">
+            <img src="img/retux.webp" alt="Tux the penguin jumping over blocks and a snowball enemy in a snowy level of ReTux" width="960" height="600">
+          </a>
+          <div class="title-row"><h2 id="h-retux">ReTux-web</h2><span class="badge">NEW</span></div>
+          <p>Tux the penguin runs and jumps through snowy levels. The open source platformer by The Diligent Circle, ported to the browser.</p>
+          <div class="row">
+            <a class="btn play" href="https://jiidu.github.io/retux-web/" target="_blank" rel="noopener" aria-label="Play ReTux-web">./play</a>
+            <a class="btn" href="https://github.com/jiidu/retux-web" target="_blank" rel="noopener" aria-label="ReTux-web source code">git clone</a>
+          </div>
+        </div>
+      </article>
   </main>
 </div>
 
@@ -572,87 +654,22 @@ Powered by GitHub and Cloudflare.
         <li><a href="https://jiidu.github.io/nethack-4d/" target="_blank" rel="noopener" role="menuitem">NetHack 4D</a></li>
         <li><a href="https://jiidu.github.io/gnuhl/" target="_blank" rel="noopener" role="menuitem">GnuHL</a></li>
         <li><a href="https://jiidu.github.io/spotti/" target="_blank" rel="noopener" role="menuitem">Spotti</a></li>
+        <li><a href="https://jiidu.github.io/retux-web/" target="_blank" rel="noopener" role="menuitem">ReTux-web</a></li>
     <li role="presentation"><hr></li>
     <li><a href="https://jiidu.github.io/software/" role="menuitem">software/</a></li>
     <li><button type="button" role="menuitem" data-win="w-readme">README.txt</button></li>
     <li><a href="https://github.com/jiidu" target="_blank" rel="noopener" role="menuitem">Source on GitHub</a></li>
+    <li role="presentation"><hr></li>
+    <!-- js/settings.js and js/wallpaper.js add the choices after these headings -->
+    <li class="head" id="theme-menu" role="presentation">Theme</li>
+    <li class="head" id="wallpaper-menu" role="presentation">Wallpaper</li>
   </ul>
   <div class="tasks" id="tasks"></div>
-  <div class="tray"><a class="ti" href="https://github.com/jiidu" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#e8ece9"><rect x="3" y="1" width="3" height="3"/><rect x="4" y="4" width="1" height="8"/><rect x="3" y="12" width="3" height="3"/><rect x="10" y="3" width="3" height="3"/><rect x="11" y="6" width="1" height="3"/><rect x="5" y="9" width="7" height="1"/></svg></a><a class="ti" href="https://www.cloudflare.com" target="_blank" rel="noopener" title="Served by Cloudflare" aria-label="Served by Cloudflare"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#f38020"><rect x="6" y="3" width="4" height="1"/><rect x="5" y="4" width="6" height="2"/><rect x="10" y="5" width="3" height="1"/><rect x="3" y="6" width="11" height="1"/><rect x="2" y="7" width="13" height="3"/><rect x="3" y="10" width="11" height="1"/><rect x="10" y="8" width="4" height="2" fill="#faae40"/></svg></a><span class="v">v1.8.0</span><time id="clock"></time></div>
+  <div class="tray"><button type="button" class="ti" id="next-theme" aria-label="Switch between the dark and light theme"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2zM8 4H5v1H4v6h1v1h3z"/></svg></button><button type="button" class="ti" id="next-wallpaper" aria-label="Next wallpaper"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 2h14v12H1zM2 3v10h12V3z"/><rect x="10" y="4" width="2" height="2" fill="#d9c25a"/><path fill="#4fd869" d="M3 12V9h1V8h1V7h1v1h1v1h1v1h1V9h2v1h1v1h1v1z"/></svg></button><a class="ti" href="https://github.com/jiidu" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="3" y="1" width="3" height="3"/><rect x="4" y="4" width="1" height="8"/><rect x="3" y="12" width="3" height="3"/><rect x="10" y="3" width="3" height="3"/><rect x="11" y="6" width="1" height="3"/><rect x="5" y="9" width="7" height="1"/></svg></a><a class="ti" href="https://www.cloudflare.com" target="_blank" rel="noopener" title="Served by Cloudflare" aria-label="Served by Cloudflare"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#f38020"><rect x="6" y="3" width="4" height="1"/><rect x="5" y="4" width="6" height="2"/><rect x="10" y="5" width="3" height="1"/><rect x="3" y="6" width="11" height="1"/><rect x="2" y="7" width="13" height="3"/><rect x="3" y="10" width="11" height="1"/><rect x="10" y="8" width="4" height="2" fill="#faae40"/></svg></a><span class="v">v1.9.0</span><time id="clock"></time></div>
 </div>
 
 <script>
 document.getElementById("count").textContent = `${document.querySelectorAll(".win:not(.readme)").length} games`;
-
-/* Wallpaper: warm brown and orange in the spirit of a late-2000s Linux desktop,
-   a soft glow and a few ribbons of light that drift very slowly */
-(() => {
-  const cv = document.getElementById("space"), x = cv.getContext("2d");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let W, H, D;
-  // each ribbon: vertical position, thickness, waves, phase, speed, opacity, colour
-  const RIBBONS = [
-    { y: 0.62, th: 0.16, k: 1.1, ph: 0.4, sp: 0.06, a: 0.16, c: "255, 190, 120" },
-    { y: 0.70, th: 0.09, k: 1.6, ph: 2.1, sp: -0.05, a: 0.22, c: "255, 214, 160" },
-    { y: 0.55, th: 0.05, k: 2.0, ph: 4.0, sp: 0.08, a: 0.20, c: "255, 236, 200" },
-    { y: 0.78, th: 0.22, k: 0.8, ph: 1.0, sp: -0.03, a: 0.12, c: "230, 120, 50" },
-    { y: 0.48, th: 0.12, k: 0.9, ph: 5.2, sp: 0.04, a: 0.10, c: "255, 170, 90" }
-  ];
-  function size() {
-    D = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    cv.width = Math.round(W * D); cv.height = Math.round(H * D);
-    x.setTransform(D, 0, 0, D, 0, 0);
-  }
-  const curve = (r, X, t, off) => {
-    const u = X / W;
-    return H * (r.y + off + 0.09 * Math.sin(u * Math.PI * r.k + r.ph + t * r.sp) + 0.05 * Math.sin(u * Math.PI * r.k * 2.3 - r.ph + t * r.sp * 0.7) - 0.12 * u);
-  };
-  function draw(t) {
-    // base: deep brown, warming to burnt orange low on the right
-    const g = x.createLinearGradient(0, 0, W * 0.6, H * 1.1);
-    g.addColorStop(0, "#1e0f08"); g.addColorStop(0.45, "#4a2410"); g.addColorStop(0.8, "#8a3f14"); g.addColorStop(1, "#b5561c");
-    x.globalCompositeOperation = "source-over"; x.globalAlpha = 1;
-    x.fillStyle = g; x.fillRect(0, 0, W, H);
-    // soft sunrise glow
-    const gx = W * (0.72 + 0.03 * Math.sin(t * 0.01)), gy = H * 0.62;
-    const glow = x.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * 0.55);
-    glow.addColorStop(0, "rgba(255, 170, 90, .35)"); glow.addColorStop(0.4, "rgba(220, 110, 40, .12)"); glow.addColorStop(1, "rgba(0, 0, 0, 0)");
-    x.fillStyle = glow; x.fillRect(0, 0, W, H);
-    // ribbons of light, added on top
-    x.globalCompositeOperation = "lighter";
-    const step = Math.max(8, W / 120);
-    RIBBONS.forEach(r => {
-      const half = r.th * H / 2;
-      x.beginPath();
-      for (let X = 0; X <= W + step; X += step) x.lineTo(X, curve(r, X, t, 0) - half * (0.4 + 0.6 * Math.sin(X / W * Math.PI)));
-      for (let X = W + step; X >= 0; X -= step) x.lineTo(X, curve(r, X, t, 0) + half * (0.4 + 0.6 * Math.sin(X / W * Math.PI)));
-      x.closePath();
-      const f = x.createLinearGradient(0, 0, W, 0);
-      f.addColorStop(0, `rgba(${r.c}, 0)`); f.addColorStop(0.5, `rgba(${r.c}, ${r.a})`); f.addColorStop(1, `rgba(${r.c}, ${r.a * 0.3})`);
-      x.fillStyle = f; x.fill();
-      // a thin bright edge along the top of the ribbon
-      x.beginPath();
-      for (let X = 0; X <= W + step; X += step) x.lineTo(X, curve(r, X, t, 0) - half * (0.4 + 0.6 * Math.sin(X / W * Math.PI)));
-      x.strokeStyle = f; x.lineWidth = 1.5; x.globalAlpha = 0.9; x.stroke(); x.globalAlpha = 1;
-    });
-    x.globalCompositeOperation = "source-over";
-    // darken the top a little so the windows stand out
-    const v = x.createLinearGradient(0, 0, 0, H);
-    v.addColorStop(0, "rgba(10, 4, 2, .45)"); v.addColorStop(0.5, "rgba(10, 4, 2, 0)");
-    x.fillStyle = v; x.fillRect(0, 0, W, H);
-  }
-  size(); draw(0);
-  if (!still) {
-    let last = 0, t = 0;
-    (function loop(now) {
-      if (now - last > 66) { t++; draw(t); last = now; }
-      requestAnimationFrame(loop);
-    })(0);
-  }
-  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { size(); draw(0); }, 150); });
-})();
-
 
 /* Desktop: windows you can focus, drag, minimise, maximise and close, with a taskbar and a menu */
 (() => {
@@ -698,12 +715,19 @@ document.getElementById("count").textContent = `${document.querySelectorAll(".wi
     if (small.matches || wins.classList.contains("free")) return;
     const desk = wins.parentElement, cs = getComputedStyle(desk);
     const room = desk.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 10;
-    for (let i = 0; i <= 10; i++) {
-      wins.style.setProperty("--u", `${16 - 0.4 * i}px`); wins.style.setProperty("--ar", `${16 / 9 + 0.05 * i}`);
+    // smaller text and flatter pictures first
+    for (let i = 0; i <= 14; i++) {
+      wins.style.setProperty("--u", `${16 - 0.4 * i}px`); wins.style.setProperty("--ar", `${16 / 9 + 0.09 * i}`);
       if (wins.offsetHeight <= room) return;
     }
-    let w = wins.offsetWidth;
-    for (let i = 0; i < 30 && wins.offsetHeight > room && w > 760; i++) { w *= 0.96; wins.style.maxWidth = `${w}px`; }
+    // then narrower windows, but only while that helps: in a narrow one the text takes more lines
+    let best = wins.offsetHeight;
+    for (let w = wins.offsetWidth * 0.96; best > room && w > 760; w *= 0.96) {
+      const before = wins.style.maxWidth;
+      wins.style.maxWidth = `${w}px`;
+      if (wins.offsetHeight >= best) { wins.style.maxWidth = before; return; }
+      best = wins.offsetHeight;
+    }
   }
   fit(); document.fonts && document.fonts.ready.then(fit);
   addEventListener("resize", () => {
@@ -1164,5 +1188,6 @@ document.getElementById("count").textContent = `${document.querySelectorAll(".wi
   });
 })();
 </script>
+<script src="js/wallpaper.js"></script>
 </body>
 </html>
