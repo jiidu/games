@@ -15,7 +15,7 @@ Free browser games by JP Hakoluoto (Jiidu), a game and software developer who va
 | [NetHack 4D](https://jiidu.github.io/nethack-4d/) | NetHack in 3D, on its way to real time. Early work in progress | [jiidu/nethack-4d](https://github.com/jiidu/nethack-4d) |
 | [GnuHL](https://jiidu.github.io/gnuhl/) | Slow, heavy 2-on-2 open source hockey with pixel art. Early prototype | [jiidu/gnuhl](https://github.com/jiidu/gnuhl) |
 | [Spotti](https://jiidu.github.io/spotti/) | 3D skateboarding on one spot: ten stairs, a handrail and replays | [jiidu/spotti](https://github.com/jiidu/spotti) |
-| [ReTux](https://jiidu.github.io/retux-web/) | The open source penguin platformer by The Diligent Circle, ported to the browser | [jiidu/retux-web](https://github.com/jiidu/retux-web) |
+| [ReTux-web](https://jiidu.github.io/retux-web/) | The open source penguin platformer by The Diligent Circle, ported to the browser | [jiidu/retux-web](https://github.com/jiidu/retux-web) |
 
 The `software` folder on the desktop leads to [the software page](https://jiidu.github.io/software/).
 
