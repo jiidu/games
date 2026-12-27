@@ -56,15 +56,15 @@
     ]);
   }
 
-  /* ---------- ribbons of light ---------- */
+  /* ---------- Ember: warm brown and orange ribbons of light ---------- */
 
-  // each ribbon: vertical position, thickness, waves, phase, speed and opacity
+  // each ribbon: vertical position, thickness, waves, phase, speed, opacity and colour
   const RIBBONS = [
-    { y: 0.62, thickness: 0.16, waves: 1.1, phase: 0.4, speed: 0.06, alpha: 0.16 },
-    { y: 0.7, thickness: 0.09, waves: 1.6, phase: 2.1, speed: -0.05, alpha: 0.22 },
-    { y: 0.55, thickness: 0.05, waves: 2.0, phase: 4.0, speed: 0.08, alpha: 0.2 },
-    { y: 0.78, thickness: 0.22, waves: 0.8, phase: 1.0, speed: -0.03, alpha: 0.12 },
-    { y: 0.48, thickness: 0.12, waves: 0.9, phase: 5.2, speed: 0.04, alpha: 0.1 },
+    { y: 0.62, thickness: 0.16, waves: 1.1, phase: 0.4, speed: 0.06, alpha: 0.16, rgb: "255, 190, 120" },
+    { y: 0.7, thickness: 0.09, waves: 1.6, phase: 2.1, speed: -0.05, alpha: 0.22, rgb: "255, 214, 160" },
+    { y: 0.55, thickness: 0.05, waves: 2.0, phase: 4.0, speed: 0.08, alpha: 0.2, rgb: "255, 236, 200" },
+    { y: 0.78, thickness: 0.22, waves: 0.8, phase: 1.0, speed: -0.03, alpha: 0.12, rgb: "230, 120, 50" },
+    { y: 0.48, thickness: 0.12, waves: 0.9, phase: 5.2, speed: 0.04, alpha: 0.1, rgb: "255, 170, 90" },
   ];
 
   function ribbonY(ribbon, x, time) {
@@ -86,9 +86,9 @@
     }
   }
 
-  function drawRibbons(time, colours) {
-    RIBBONS.forEach((ribbon, i) => {
-      const rgb = colours[i];
+  function drawRibbons(time) {
+    RIBBONS.forEach(ribbon => {
+      const rgb = ribbon.rgb;
       const paint = addStops(ctx.createLinearGradient(0, 0, width, 0), [
         [0, `rgba(${rgb}, 0)`],
         [0.5, `rgba(${rgb}, ${ribbon.alpha})`],
@@ -109,8 +109,6 @@
     });
   }
 
-  /* ---------- Ember: warm brown and orange ribbons ---------- */
-
   function drawEmber(time) {
     fillScreen(ctx.createLinearGradient(0, 0, width * 0.6, height * 1.1), [
       [0, "#1e0f08"],
@@ -124,15 +122,13 @@
       [0.4, "rgba(220, 110, 40, .12)"],
       [1, "rgba(0, 0, 0, 0)"],
     ]);
-    withLight(() =>
-      drawRibbons(time, ["255, 190, 120", "255, 214, 160", "255, 236, 200", "230, 120, 50", "255, 170, 90"])
-    );
+    withLight(() => drawRibbons(time));
     shadeTop("10, 4, 2");
   }
 
   /* ---------- Bubbles: glossy blue with rising bubbles ---------- */
 
-  const BUBBLES = scatter(34, 77, random => ({
+  const BUBBLES = scatter(48, 77, random => ({
     x: random(),
     y: random(),
     radius: 0.008 + 0.055 * random() ** 2.5,
@@ -170,9 +166,6 @@
       [0.5, "rgba(90, 190, 240, .15)"],
       [1, "rgba(0, 0, 0, 0)"],
     ]);
-    withLight(() =>
-      drawRibbons(time, ["120, 200, 255", "170, 225, 255", "225, 245, 255", "60, 150, 230", "110, 190, 250"])
-    );
     BUBBLES.forEach(bubble => {
       const radius = bubble.radius * height;
       // 1.2 screens, so a bubble is out of sight when it starts again from the bottom
@@ -219,7 +212,9 @@
   function drawBlade(blade, time) {
     const rootX = blade.x * width;
     const rootY = height * 1.02;
-    const wind = 0.03 * Math.sin(time * 0.03 + blade.phase);
+    // gusts travel across the meadow, and every blade also sways a little on its own
+    const gust = Math.sin(time * 0.07 - blade.x * 5);
+    const wind = 0.07 * gust + 0.03 * Math.sin(time * 0.13 + blade.phase);
     const tipX = rootX + (blade.lean + wind) * height * blade.length * 1.6;
     const tipY = rootY - blade.length * height;
     const half = blade.thickness * height;
@@ -250,10 +245,7 @@
       [0.35, "rgba(190, 230, 80, .2)"],
       [1, "rgba(0, 0, 0, 0)"],
     ]);
-    withLight(() => {
-      drawRays(time, sunX, sunY);
-      drawRibbons(time, ["170, 230, 90", "215, 250, 140", "240, 255, 200", "110, 190, 40", "190, 240, 100"]);
-    });
+    withLight(() => drawRays(time, sunX, sunY));
     BLADES.forEach(blade => drawBlade(blade, time));
     shadeTop("4, 16, 2");
   }
