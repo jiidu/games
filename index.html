@@ -311,7 +311,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
 <style>
-/* A retro Linux desktop: warm brown and orange wallpaper, one window per game, a taskbar. */
+/* A retro Linux desktop: changeable wallpapers, one window per game, a taskbar. */
 :root {
   --desk: #2a140a;
   --win: #1c1f26; --win-hi: #4a5162; --win-lo: #050608;
@@ -418,13 +418,17 @@ h2 { font-family: var(--font-pixel); font-weight: 400; font-size: calc(0.75 * va
 /* tray icons: what every game runs on */
 .tray .ti { display: flex; align-items: center; height: 22px; padding: 0 3px; }
 .tray .ti svg { width: 16px; height: 16px; shape-rendering: crispEdges; }
+.tray button.ti { background: none; border: 0; cursor: pointer; }
 .tray .ti:hover { background: var(--green-lo); }
 .tray .ti + .ti { margin-left: -8px; }
 .menu { position: absolute; left: 4px; bottom: calc(100% + 2px); min-width: 220px; margin: 0; padding: 4px; list-style: none; background: var(--win);
+  max-height: calc(100dvh - var(--task) - 8px); overflow-y: auto;
   border: 2px solid; border-color: var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi); box-shadow: 4px 4px 0 rgba(0,0,0,.45); }
 .menu[hidden] { display: none; }
 .menu li > a, .menu li > button { display: block; width: 100%; text-align: left; padding: 3px 10px; text-decoration: none; background: none; border: 0; cursor: pointer; font-size: 1.25rem; }
 .menu li > a:hover, .menu li > button:hover, .menu li > a:focus-visible, .menu li > button:focus-visible { background: var(--green-lo); color: #fff; }
+.menu [role="menuitemradio"]::before { content: "( ) "; white-space: pre; color: var(--mute); }
+.menu [aria-checked="true"]::before { content: "(*) "; color: var(--green); }
 .menu .head { font-family: var(--font-pixel); font-size: .55rem; color: var(--green); padding: 6px 10px 8px; }
 .menu hr { border: 0; border-top: 1px solid var(--win-lo); border-bottom: 1px solid var(--win-hi); margin: 4px 2px; }
 
@@ -625,83 +629,16 @@ Powered by GitHub and Cloudflare.
     <li><a href="https://jiidu.github.io/software/" role="menuitem">software/</a></li>
     <li><button type="button" role="menuitem" data-win="w-readme">README.txt</button></li>
     <li><a href="https://github.com/jiidu" target="_blank" rel="noopener" role="menuitem">Source on GitHub</a></li>
+    <li role="presentation"><hr></li>
+    <!-- js/wallpaper.js adds the wallpapers after this heading -->
+    <li class="head" id="wallpaper-menu" role="presentation">Wallpaper</li>
   </ul>
   <div class="tasks" id="tasks"></div>
-  <div class="tray"><a class="ti" href="https://github.com/jiidu" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#e8ece9"><rect x="3" y="1" width="3" height="3"/><rect x="4" y="4" width="1" height="8"/><rect x="3" y="12" width="3" height="3"/><rect x="10" y="3" width="3" height="3"/><rect x="11" y="6" width="1" height="3"/><rect x="5" y="9" width="7" height="1"/></svg></a><a class="ti" href="https://www.cloudflare.com" target="_blank" rel="noopener" title="Served by Cloudflare" aria-label="Served by Cloudflare"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#f38020"><rect x="6" y="3" width="4" height="1"/><rect x="5" y="4" width="6" height="2"/><rect x="10" y="5" width="3" height="1"/><rect x="3" y="6" width="11" height="1"/><rect x="2" y="7" width="13" height="3"/><rect x="3" y="10" width="11" height="1"/><rect x="10" y="8" width="4" height="2" fill="#faae40"/></svg></a><span class="v">v1.8.0</span><time id="clock"></time></div>
+  <div class="tray"><button type="button" class="ti" id="next-wallpaper" aria-label="Next wallpaper"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#e8ece9"><path fill-rule="evenodd" d="M1 2h14v12H1zM2 3v10h12V3z"/><rect x="10" y="4" width="2" height="2" fill="#d9c25a"/><path fill="#4fd869" d="M3 12V9h1V8h1V7h1v1h1v1h1v1h1V9h2v1h1v1h1v1z"/></svg></button><a class="ti" href="https://github.com/jiidu" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#e8ece9"><rect x="3" y="1" width="3" height="3"/><rect x="4" y="4" width="1" height="8"/><rect x="3" y="12" width="3" height="3"/><rect x="10" y="3" width="3" height="3"/><rect x="11" y="6" width="1" height="3"/><rect x="5" y="9" width="7" height="1"/></svg></a><a class="ti" href="https://www.cloudflare.com" target="_blank" rel="noopener" title="Served by Cloudflare" aria-label="Served by Cloudflare"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#f38020"><rect x="6" y="3" width="4" height="1"/><rect x="5" y="4" width="6" height="2"/><rect x="10" y="5" width="3" height="1"/><rect x="3" y="6" width="11" height="1"/><rect x="2" y="7" width="13" height="3"/><rect x="3" y="10" width="11" height="1"/><rect x="10" y="8" width="4" height="2" fill="#faae40"/></svg></a><span class="v">v1.9.0</span><time id="clock"></time></div>
 </div>
 
 <script>
 document.getElementById("count").textContent = `${document.querySelectorAll(".win:not(.readme)").length} games`;
-
-/* Wallpaper: warm brown and orange in the spirit of a late-2000s Linux desktop,
-   a soft glow and a few ribbons of light that drift very slowly */
-(() => {
-  const cv = document.getElementById("space"), x = cv.getContext("2d");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let W, H, D;
-  // each ribbon: vertical position, thickness, waves, phase, speed, opacity, colour
-  const RIBBONS = [
-    { y: 0.62, th: 0.16, k: 1.1, ph: 0.4, sp: 0.06, a: 0.16, c: "255, 190, 120" },
-    { y: 0.70, th: 0.09, k: 1.6, ph: 2.1, sp: -0.05, a: 0.22, c: "255, 214, 160" },
-    { y: 0.55, th: 0.05, k: 2.0, ph: 4.0, sp: 0.08, a: 0.20, c: "255, 236, 200" },
-    { y: 0.78, th: 0.22, k: 0.8, ph: 1.0, sp: -0.03, a: 0.12, c: "230, 120, 50" },
-    { y: 0.48, th: 0.12, k: 0.9, ph: 5.2, sp: 0.04, a: 0.10, c: "255, 170, 90" }
-  ];
-  function size() {
-    D = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    cv.width = Math.round(W * D); cv.height = Math.round(H * D);
-    x.setTransform(D, 0, 0, D, 0, 0);
-  }
-  const curve = (r, X, t, off) => {
-    const u = X / W;
-    return H * (r.y + off + 0.09 * Math.sin(u * Math.PI * r.k + r.ph + t * r.sp) + 0.05 * Math.sin(u * Math.PI * r.k * 2.3 - r.ph + t * r.sp * 0.7) - 0.12 * u);
-  };
-  function draw(t) {
-    // base: deep brown, warming to burnt orange low on the right
-    const g = x.createLinearGradient(0, 0, W * 0.6, H * 1.1);
-    g.addColorStop(0, "#1e0f08"); g.addColorStop(0.45, "#4a2410"); g.addColorStop(0.8, "#8a3f14"); g.addColorStop(1, "#b5561c");
-    x.globalCompositeOperation = "source-over"; x.globalAlpha = 1;
-    x.fillStyle = g; x.fillRect(0, 0, W, H);
-    // soft sunrise glow
-    const gx = W * (0.72 + 0.03 * Math.sin(t * 0.01)), gy = H * 0.62;
-    const glow = x.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * 0.55);
-    glow.addColorStop(0, "rgba(255, 170, 90, .35)"); glow.addColorStop(0.4, "rgba(220, 110, 40, .12)"); glow.addColorStop(1, "rgba(0, 0, 0, 0)");
-    x.fillStyle = glow; x.fillRect(0, 0, W, H);
-    // ribbons of light, added on top
-    x.globalCompositeOperation = "lighter";
-    const step = Math.max(8, W / 120);
-    RIBBONS.forEach(r => {
-      const half = r.th * H / 2;
-      x.beginPath();
-      for (let X = 0; X <= W + step; X += step) x.lineTo(X, curve(r, X, t, 0) - half * (0.4 + 0.6 * Math.sin(X / W * Math.PI)));
-      for (let X = W + step; X >= 0; X -= step) x.lineTo(X, curve(r, X, t, 0) + half * (0.4 + 0.6 * Math.sin(X / W * Math.PI)));
-      x.closePath();
-      const f = x.createLinearGradient(0, 0, W, 0);
-      f.addColorStop(0, `rgba(${r.c}, 0)`); f.addColorStop(0.5, `rgba(${r.c}, ${r.a})`); f.addColorStop(1, `rgba(${r.c}, ${r.a * 0.3})`);
-      x.fillStyle = f; x.fill();
-      // a thin bright edge along the top of the ribbon
-      x.beginPath();
-      for (let X = 0; X <= W + step; X += step) x.lineTo(X, curve(r, X, t, 0) - half * (0.4 + 0.6 * Math.sin(X / W * Math.PI)));
-      x.strokeStyle = f; x.lineWidth = 1.5; x.globalAlpha = 0.9; x.stroke(); x.globalAlpha = 1;
-    });
-    x.globalCompositeOperation = "source-over";
-    // darken the top a little so the windows stand out
-    const v = x.createLinearGradient(0, 0, 0, H);
-    v.addColorStop(0, "rgba(10, 4, 2, .45)"); v.addColorStop(0.5, "rgba(10, 4, 2, 0)");
-    x.fillStyle = v; x.fillRect(0, 0, W, H);
-  }
-  size(); draw(0);
-  if (!still) {
-    let last = 0, t = 0;
-    (function loop(now) {
-      if (now - last > 66) { t++; draw(t); last = now; }
-      requestAnimationFrame(loop);
-    })(0);
-  }
-  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { size(); draw(0); }, 150); });
-})();
-
 
 /* Desktop: windows you can focus, drag, minimise, maximise and close, with a taskbar and a menu */
 (() => {
@@ -1220,5 +1157,6 @@ document.getElementById("count").textContent = `${document.querySelectorAll(".wi
   });
 })();
 </script>
+<script src="js/wallpaper.js"></script>
 </body>
 </html>

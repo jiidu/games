@@ -23,4 +23,6 @@ The `software` folder on the desktop leads to [the software page](https://jiidu.
 
 This repository holds the page that lists the games. It is a single static page with no build step: open `index.html` in a browser to see it.
 
+The wallpapers are drawn in `js/wallpaper.js`. To add one, write a function that draws it and add it to the `WALLPAPERS` list.
+
 To add a game, copy one `<article>` block in `index.html`, edit it, and put a 16:10 screenshot in `img/`. Add the game to the structured data and the descriptions in `<head>` too, and update the date in `sitemap.xml`.
