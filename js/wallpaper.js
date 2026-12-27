@@ -1,6 +1,6 @@
 /* Wallpapers in the spirit of the Linux desktops of around 2008. All of them are drawn here,
    move very slowly, and can be changed from the start menu or the tray.
-   The games and software pages share this file; data-waves on the canvas picks the colours of the waves. */
+   The games and software pages share this file. */
 (() => {
   const FRAME_MS = 66; // about 15 frames a second is enough for such slow movement
   const RESIZE_DELAY_MS = 150;
@@ -56,35 +56,15 @@
     ]);
   }
 
-  /* ---------- Waves: ribbons of light, brown on the games page and violet on the software page ---------- */
+  /* ---------- Ember: warm brown and orange ribbons of light ---------- */
 
-  const WAVE_COLOURS = {
-    ember: {
-      name: 'Ember',
-      edge: '#2a140a',
-      base: ['#1e0f08', '#4a2410', '#8a3f14', '#b5561c'],
-      glow: ['255, 170, 90', '220, 110, 40'],
-      ribbons: ['255, 190, 120', '255, 214, 160', '255, 236, 200', '230, 120, 50', '255, 170, 90'],
-      shade: '10, 4, 2',
-    },
-    violet: {
-      name: 'Violet',
-      edge: '#1a0d2e',
-      base: ['#120821', '#32175c', '#5f2ba3', '#7d3fc9'],
-      glow: ['190, 120, 255', '130, 60, 220'],
-      ribbons: ['190, 140, 255', '214, 176, 255', '238, 220, 255', '140, 70, 230', '200, 120, 255'],
-      shade: '6, 2, 14',
-    },
-  };
-  const waveColours = WAVE_COLOURS[canvas.dataset.waves];
-
-  // each ribbon: vertical position, thickness, waves, phase, speed and opacity
+  // each ribbon: vertical position, thickness, waves, phase, speed, opacity and colour
   const RIBBONS = [
-    { y: 0.62, thickness: 0.16, waves: 1.1, phase: 0.4, speed: 0.06, alpha: 0.16 },
-    { y: 0.7, thickness: 0.09, waves: 1.6, phase: 2.1, speed: -0.05, alpha: 0.22 },
-    { y: 0.55, thickness: 0.05, waves: 2.0, phase: 4.0, speed: 0.08, alpha: 0.2 },
-    { y: 0.78, thickness: 0.22, waves: 0.8, phase: 1.0, speed: -0.03, alpha: 0.12 },
-    { y: 0.48, thickness: 0.12, waves: 0.9, phase: 5.2, speed: 0.04, alpha: 0.1 },
+    { y: 0.62, thickness: 0.16, waves: 1.1, phase: 0.4, speed: 0.06, alpha: 0.16, rgb: '255, 190, 120' },
+    { y: 0.7, thickness: 0.09, waves: 1.6, phase: 2.1, speed: -0.05, alpha: 0.22, rgb: '255, 214, 160' },
+    { y: 0.55, thickness: 0.05, waves: 2.0, phase: 4.0, speed: 0.08, alpha: 0.2, rgb: '255, 236, 200' },
+    { y: 0.78, thickness: 0.22, waves: 0.8, phase: 1.0, speed: -0.03, alpha: 0.12, rgb: '230, 120, 50' },
+    { y: 0.48, thickness: 0.12, waves: 0.9, phase: 5.2, speed: 0.04, alpha: 0.1, rgb: '255, 170, 90' },
   ];
 
   function ribbonY(ribbon, x, time) {
@@ -107,8 +87,8 @@
   }
 
   function drawRibbons(time) {
-    RIBBONS.forEach((ribbon, i) => {
-      const rgb = waveColours.ribbons[i];
+    RIBBONS.forEach(ribbon => {
+      const rgb = ribbon.rgb;
       const paint = addStops(ctx.createLinearGradient(0, 0, width, 0), [
         [0, `rgba(${rgb}, 0)`],
         [0.5, `rgba(${rgb}, ${ribbon.alpha})`],
@@ -129,23 +109,65 @@
     });
   }
 
-  function drawWaves(time) {
-    const [top, upper, lower, bottom] = waveColours.base;
-    const [innerGlow, outerGlow] = waveColours.glow;
-    fillScreen(ctx.createLinearGradient(0, 0, width * 0.6, height * 1.1), [
-      [0, top],
-      [0.45, upper],
-      [0.8, lower],
-      [1, bottom],
-    ]);
+  /* A dark corner at the top left that brightens towards the bottom right, with a soft glow there */
+  function drawGlowingSlope(time, slope, innerGlow, outerGlow) {
+    fillScreen(ctx.createLinearGradient(0, 0, width * 0.6, height * 1.1), slope);
     const glowX = width * (0.72 + 0.03 * Math.sin(time * 0.01));
     glow(glowX, height * 0.62, Math.max(width, height) * 0.55, [
       [0, `rgba(${innerGlow}, .35)`],
       [0.4, `rgba(${outerGlow}, .12)`],
       [1, 'rgba(0, 0, 0, 0)'],
     ]);
+  }
+
+  function drawEmber(time) {
+    const slope = [
+      [0, '#1e0f08'],
+      [0.45, '#4a2410'],
+      [0.8, '#8a3f14'],
+      [1, '#b5561c'],
+    ];
+    drawGlowingSlope(time, slope, '255, 170, 90', '220, 110, 40');
     withLight(() => drawRibbons(time));
-    shadeTop(waveColours.shade);
+    shadeTop('10, 4, 2');
+  }
+
+  /* ---------- Violet: soft lights out of focus ---------- */
+
+  const LIGHTS = scatter(30, 67, random => ({
+    x: random(),
+    y: 0.25 + 0.8 * random(),
+    radius: 0.012 + 0.07 * random() ** 2,
+    alpha: 0.05 + 0.11 * random(),
+    phase: random() * FULL_CIRCLE,
+    drift: 0.01 + 0.03 * random(),
+  }));
+
+  function drawViolet(time) {
+    const slope = [
+      [0, '#120821'],
+      [0.45, '#32175c'],
+      [0.8, '#5f2ba3'],
+      [1, '#7d3fc9'],
+    ];
+    drawGlowingSlope(time, slope, '190, 120, 255', '130, 60, 220');
+    withLight(() =>
+      LIGHTS.forEach(light => {
+        const x = width * (light.x + light.drift * Math.sin(time * 0.008 + light.phase));
+        const y = height * (light.y + light.drift * Math.cos(time * 0.011 + light.phase * 2));
+        const radius = height * light.radius;
+        const alpha = light.alpha * (0.65 + 0.35 * Math.sin(time * 0.03 + light.phase));
+        ctx.fillStyle = addStops(ctx.createRadialGradient(x, y, 0, x, y, radius), [
+          [0, `rgba(214, 176, 255, ${alpha})`],
+          [0.85, `rgba(226, 196, 255, ${alpha * 1.3})`],
+          [1, 'rgba(226, 196, 255, 0)'],
+        ]);
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, FULL_CIRCLE);
+        ctx.fill();
+      })
+    );
+    shadeTop('6, 2, 14');
   }
 
   /* ---------- Bubbles: glossy blue with rising bubbles ---------- */
@@ -198,13 +220,8 @@
     shadeTop('1, 10, 24');
   }
 
-  /* ---------- Meadow: fresh green, light rays and blades of grass ---------- */
+  /* ---------- Meadow: fresh green and blades of grass ---------- */
 
-  const RAYS = scatter(9, 5, random => ({
-    angle: random(),
-    spread: 0.02 + 0.05 * random(),
-    phase: random() * FULL_CIRCLE,
-  }));
   const BLADES = scatter(70, 41, random => ({
     x: random() * 1.1 - 0.05,
     length: 0.18 + 0.34 * random() ** 2,
@@ -213,23 +230,6 @@
     light: random(),
     phase: random() * FULL_CIRCLE,
   }));
-
-  function drawRays(time, x, y) {
-    const reach = Math.hypot(width, height) * 1.1;
-    RAYS.forEach(ray => {
-      const angle = Math.PI * (0.52 + 0.46 * ray.angle) + 0.01 * Math.sin(time * 0.01 + ray.phase);
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(x + reach * Math.cos(angle - ray.spread), y + reach * Math.sin(angle - ray.spread));
-      ctx.lineTo(x + reach * Math.cos(angle + ray.spread), y + reach * Math.sin(angle + ray.spread));
-      ctx.closePath();
-      ctx.fillStyle = addStops(ctx.createRadialGradient(x, y, 0, x, y, reach), [
-        [0, 'rgba(240, 255, 170, .16)'],
-        [1, 'rgba(240, 255, 170, 0)'],
-      ]);
-      ctx.fill();
-    });
-  }
 
   function drawBlade(blade, time) {
     const rootX = blade.x * width;
@@ -267,7 +267,6 @@
       [0.35, 'rgba(190, 230, 80, .2)'],
       [1, 'rgba(0, 0, 0, 0)'],
     ]);
-    withLight(() => drawRays(time, sunX, sunY));
     BLADES.forEach(blade => drawBlade(blade, time));
     shadeTop('4, 16, 2');
   }
@@ -350,66 +349,399 @@
 
   /* ---------- Lake: a Finnish summer night ---------- */
 
-  const HORIZON = 0.64;
-  // each shore from the farthest: height of the hills, waves, phase, tree size and colour
-  const SHORES = [
-    { hills: 0.09, waves: 2.2, phase: 0.6, tree: 0, colour: '#6b4a78' },
-    { hills: 0.055, waves: 3.4, phase: 2.6, tree: 0.012, colour: '#43305c' },
-    { hills: 0.03, waves: 1.5, phase: 4.4, tree: 0.035, colour: '#1d1a38' },
+  const HORIZON = 0.62;
+  const SUN = { x: 0.66, y: 0.506 };
+  const SKY = [
+    [0, '#0f1740'],
+    [0.3, '#34306f'],
+    [0.55, '#7a4a8c'],
+    [0.75, '#cf6f87'],
+    [0.9, '#f7a673'],
+    [1, '#ffd49a'],
   ];
-  const TREE_SIZES = scatter(97, 23, random => 0.45 + 0.55 * random());
-  const GLINTS = scatter(90, 61, random => ({
-    x: random() * 2 - 1,
-    y: random(),
+  // each ridge from the farthest: height of the hills, tree size, distance between trees and colour
+  const RIDGES = [
+    { hills: 0.115, tree: 0, gap: 0.01, seed: 11, colour: '#a0658f' },
+    { hills: 0.075, tree: 0.011, gap: 0.006, seed: 37, colour: '#6d4680' },
+    { hills: 0.04, tree: 0.026, gap: 0.007, seed: 53, colour: '#3f2c5c' },
+  ];
+  // the dark points of land that frame the view: where they start and end, and their tallest tree
+  const HEADLANDS = [
+    { from: -0.05, to: 0.27, tree: 0.2, seed: 71 },
+    { from: 0.8, to: 1.05, tree: 0.17, seed: 97 },
+  ];
+  const HEADLAND_COLOUR = '#151129';
+  const CLOUD_LAYERS = [
+    { count: 9, seed: 19, top: 0.1, bottom: 0.32, size: 0.2, speed: 0.05, rgb: '214, 130, 170', alpha: 0.1 },
+    {
+      count: 11,
+      seed: 43,
+      top: 0.34,
+      bottom: 0.52,
+      size: 0.16,
+      speed: 0.09,
+      rgb: '255, 196, 160',
+      alpha: 0.13,
+    },
+  ];
+  const MIST = {
+    count: 12,
+    seed: 83,
+    top: 0.6,
+    bottom: 0.625,
+    size: 0.2,
+    speed: -0.12,
+    rgb: '255, 205, 200',
+    alpha: 0.09,
+  };
+  const GLINTS = scatter(130, 61, random => ({
+    x: random() + random() - 1,
+    depth: random() ** 1.5,
     phase: random() * FULL_CIRCLE,
+    speed: 0.08 + 0.12 * random(),
   }));
+  const BIRDS = scatter(7, 29, random => ({ row: random(), phase: random() * FULL_CIRCLE }));
+  const BIRD_ROUND = 1000; // frames from one passing flock to the next, a little over a minute
 
-  /* A whole pixel, or a thin line would show between the shore and the water */
-  function horizonLine() {
-    return Math.round(HORIZON * height);
+  /* A canvas of the size of the screen, or of its upper part, for things that are drawn only once */
+  function createLayer(layerHeight, draw) {
+    const layer = document.createElement('canvas');
+    layer.width = canvas.width;
+    layer.height = Math.ceil(layerHeight * (canvas.height / height));
+    const pen = layer.getContext('2d');
+    pen.scale(canvas.width / width, canvas.height / height);
+    draw(pen);
+    return layer;
   }
 
-  function shoreHeight(shore, u) {
-    const wave =
-      Math.sin(u * Math.PI * shore.waves + shore.phase) + 0.4 * Math.sin(u * Math.PI * shore.waves * 2.7);
-    return shore.hills * Math.max(0.08, 0.5 + 0.5 * wave) * height;
+  /* An irregular but smooth line between 0 and 1 */
+  function ridgeLine(u, seed) {
+    const sum =
+      0.5 * Math.sin(u * 5.1 + seed) +
+      0.3 * Math.sin(u * 11.7 + seed * 2.3) +
+      0.2 * Math.sin(u * 23.9 + seed * 3.1);
+    return 0.5 + 0.5 * sum;
   }
 
-  /* direction is -1 for the shore itself and 1 for its reflection in the water */
-  function drawShore(shore, direction) {
-    const horizonY = horizonLine();
-    const step = shore.tree ? Math.max(3, shore.tree * height * 0.42) : 12;
-    ctx.beginPath();
-    ctx.moveTo(0, horizonY);
-    for (let i = 0; i * step <= width + step; i++) {
-      const x = i * step;
-      const ground = shoreHeight(shore, x / width);
-      const groundBetween = shoreHeight(shore, (x + step / 2) / width);
-      const treeTop = shore.tree * height * TREE_SIZES[i % TREE_SIZES.length];
-      ctx.lineTo(x, horizonY + direction * ground);
-      ctx.lineTo(x + step / 2, horizonY + direction * (groundBetween + treeTop));
+  const DETAILED_TREE = 26; // pixels; lower trees are too far away for separate branches
+
+  /* A spruce far away: a slim top with a ragged edge */
+  function drawDistantSpruce(pen, x, groundY, treeHeight, random) {
+    const halfWidth = treeHeight * (0.13 + 0.06 * random());
+    const top = groundY - treeHeight;
+    pen.beginPath();
+    pen.moveTo(x, top);
+    [1, -1].forEach(direction => {
+      const parts = direction > 0 ? [0.3, 0.34, 0.6, 0.64, 1] : [1, 0.64, 0.6, 0.34, 0.3];
+      const reaches = direction > 0 ? [0.4, 0.25, 0.75, 0.5, 1] : [1, 0.5, 0.75, 0.25, 0.4];
+      parts.forEach((part, i) => pen.lineTo(x + direction * halfWidth * reaches[i], top + treeHeight * part));
+    });
+    pen.closePath();
+    pen.fill();
+  }
+
+  /* One branch: it leaves the trunk, hangs down and lifts its tip, with twigs hanging from it */
+  function drawBranch(pen, x, y, reach, droop, thickness, random) {
+    const bendX = x + reach * 0.55;
+    const bendY = y + droop * 0.9;
+    const tipX = x + reach;
+    const tipY = y + droop * 0.75;
+    pen.beginPath();
+    pen.moveTo(x, y - thickness);
+    pen.quadraticCurveTo(bendX, bendY - thickness, tipX, tipY);
+    pen.quadraticCurveTo(bendX, bendY + thickness * 1.6, x, y + thickness * 1.8);
+    pen.closePath();
+    pen.fill();
+    pen.lineWidth = Math.max(0.6, thickness * 0.55);
+    pen.beginPath();
+    const twigs = Math.max(2, Math.round(Math.abs(reach) / 3));
+    for (let i = 1; i <= twigs; i++) {
+      const t = i / (twigs + 0.4);
+      const twigX = (1 - t) ** 2 * x + 2 * t * (1 - t) * bendX + t ** 2 * tipX;
+      const twigY = (1 - t) ** 2 * y + 2 * t * (1 - t) * bendY + t ** 2 * tipY;
+      const length = thickness * (1.6 + 2.2 * random()) * (1 - 0.45 * t);
+      pen.moveTo(twigX, twigY);
+      pen.lineTo(twigX + Math.sign(reach) * length * 0.35, twigY + length);
     }
-    ctx.lineTo(width + step, horizonY);
-    ctx.closePath();
-    ctx.fillStyle = shore.colour;
-    ctx.fill();
+    pen.stroke();
   }
 
-  function drawGlints(time, sunX) {
+  function drawTrunk(pen, x, groundY, treeHeight, thickness) {
+    pen.beginPath();
+    pen.moveTo(x, groundY - treeHeight);
+    pen.lineTo(x + thickness, groundY + 3);
+    pen.lineTo(x - thickness, groundY + 3);
+    pen.closePath();
+    pen.fill();
+  }
+
+  function drawSpruce(pen, x, groundY, treeHeight, random) {
+    const halfWidth = treeHeight * (0.13 + 0.06 * random());
+    const branches = Math.round(9 + treeHeight / 5);
+    const bare = 0.04 + 0.08 * random(); // the part of the trunk below the lowest branches
+    drawTrunk(pen, x, groundY, treeHeight, treeHeight * 0.011);
+    for (let i = 1; i <= branches; i++) {
+      const part = i / branches;
+      const y = groundY - treeHeight * (1 - part * (1 - bare));
+      [1, -1].forEach(direction => {
+        const reach = halfWidth * part ** 0.8 * (0.6 + 0.5 * random());
+        const start = y + treeHeight * 0.012 * (random() - 0.5);
+        drawBranch(
+          pen,
+          x,
+          start,
+          direction * reach,
+          reach * (0.25 + 0.35 * part),
+          treeHeight * 0.0085,
+          random
+        );
+      });
+    }
+  }
+
+  /* A pine: a tall bare trunk, a few bent branches and round tufts of needles at the top */
+  function drawPine(pen, x, groundY, treeHeight, random) {
+    drawTrunk(pen, x, groundY, treeHeight * 0.95, treeHeight * 0.013);
+    pen.lineWidth = Math.max(1, treeHeight * 0.009);
+    for (let i = 0; i < 9; i++) {
+      const part = i / 8;
+      const direction = i % 2 ? 1 : -1;
+      const reach =
+        treeHeight * (0.05 + 0.13 * Math.sin(Math.PI * (0.15 + 0.7 * part))) * (0.7 + 0.5 * random());
+      const y = groundY - treeHeight * (0.58 + 0.38 * part);
+      const tuftX = x + direction * reach;
+      const tuftY = y - treeHeight * 0.035;
+      pen.beginPath();
+      pen.moveTo(x, y + treeHeight * 0.02);
+      pen.quadraticCurveTo(x + direction * reach * 0.6, y + treeHeight * 0.015, tuftX, tuftY);
+      pen.stroke();
+      for (let spot = 0; spot < 9; spot++) {
+        const radius = treeHeight * (0.014 + 0.02 * random());
+        pen.beginPath();
+        pen.ellipse(
+          tuftX + (random() - 0.5) * treeHeight * 0.13,
+          tuftY + (random() - 0.6) * treeHeight * 0.04,
+          radius * 1.5,
+          radius * 0.8,
+          0,
+          0,
+          FULL_CIRCLE
+        );
+        pen.fill();
+      }
+    }
+  }
+
+  function drawRidge(pen, ridge, horizonY) {
+    const random = seededRandom(ridge.seed);
+    const groundAt = x => horizonY - ridge.hills * height * (0.12 + 0.88 * ridgeLine(x / width, ridge.seed));
+    pen.fillStyle = ridge.colour;
+    pen.beginPath();
+    pen.moveTo(0, horizonY);
+    for (let x = 0; x <= width + 4; x += 4) pen.lineTo(x, groundAt(x));
+    pen.lineTo(width + 4, horizonY);
+    pen.closePath();
+    pen.fill();
+    if (!ridge.tree) return;
+    for (let x = 0; x < width; x += ridge.gap * height * (0.35 + 1.1 * random())) {
+      drawDistantSpruce(pen, x, groundAt(x) + 2, ridge.tree * height * (0.4 + 0.6 * random()), random);
+    }
+  }
+
+  function drawHeadland(pen, land, horizonY) {
+    const random = seededRandom(land.seed);
+    // 0 at the tips of the land and 1 where it is highest
+    const rise = x =>
+      Math.sin(Math.PI * Math.min(1, Math.max(0, (x / width - land.from) / (land.to - land.from))));
+    const groundAt = x => horizonY - 0.035 * height * rise(x) ** 0.7;
+    const start = Math.max(0, land.from) * width;
+    const end = Math.min(1, land.to) * width;
+    pen.fillStyle = pen.strokeStyle = HEADLAND_COLOUR;
+    pen.beginPath();
+    pen.moveTo(start, horizonY);
+    for (let x = start; x <= end; x += 4) pen.lineTo(x, groundAt(x));
+    pen.lineTo(end, horizonY);
+    pen.closePath();
+    pen.fill();
+    for (let x = start; x < end; x += height * (0.008 + 0.026 * random())) {
+      const size = land.tree * height * rise(x) ** 0.8 * (0.3 + 0.7 * random());
+      const drawTree = size < DETAILED_TREE ? drawDistantSpruce : random() < 0.22 ? drawPine : drawSpruce;
+      if (size > 6) drawTree(pen, x, groundAt(x) + 3, size, random);
+    }
+  }
+
+  function drawLand(pen) {
     const horizonY = horizonLine();
-    ctx.fillStyle = '#ffe2b0';
+    RIDGES.forEach(ridge => {
+      drawRidge(pen, ridge, horizonY);
+      // haze gathers at the foot of every ridge, which makes the next one look closer
+      const haze = pen.createLinearGradient(0, horizonY - height * 0.07, 0, horizonY);
+      haze.addColorStop(0, 'rgba(255, 180, 160, 0)');
+      haze.addColorStop(1, 'rgba(255, 180, 160, .3)');
+      pen.globalCompositeOperation = 'source-atop';
+      pen.fillStyle = haze;
+      pen.fillRect(0, 0, width, horizonY);
+      pen.globalCompositeOperation = 'source-over';
+    });
+    HEADLANDS.forEach(land => drawHeadland(pen, land, horizonY));
+  }
+
+  /* Long and thin clouds of many soft spots; the layer continues seamlessly over its edges */
+  function drawClouds(pen, layer) {
+    const random = seededRandom(layer.seed);
+    for (let i = 0; i < layer.count; i++) {
+      const cloudX = random() * width;
+      const cloudY = (layer.top + (layer.bottom - layer.top) * random()) * height;
+      const length = layer.size * width * (0.5 + random());
+      for (let spot = 0; spot < 16; spot++) {
+        const along = random() + random() - 1;
+        const radius = length * (0.16 + 0.24 * random()) * (1 - 0.6 * Math.abs(along));
+        const x = cloudX + along * length;
+        const y = cloudY + (random() - 0.5) * height * 0.016;
+        [x - width, x, x + width].forEach(spotX => {
+          pen.save();
+          pen.translate(spotX, y);
+          pen.scale(1, 0.075);
+          pen.fillStyle = addStops(pen.createRadialGradient(0, 0, 0, 0, 0, radius), [
+            [0, `rgba(${layer.rgb}, ${layer.alpha})`],
+            [1, `rgba(${layer.rgb}, 0)`],
+          ]);
+          pen.fillRect(-radius, -radius, radius * 2, radius * 2);
+          pen.restore();
+        });
+      }
+    }
+  }
+
+  let lakeLayers;
+  let lakeLayersSize = '';
+
+  /* The land and the clouds are drawn again only when the size of the screen changes */
+  function getLakeLayers() {
+    const size = `${canvas.width}x${canvas.height}`;
+    if (size !== lakeLayersSize) {
+      const skyHeight = height * (HORIZON + 0.05);
+      lakeLayers = {
+        land: createLayer(skyHeight, drawLand),
+        clouds: CLOUD_LAYERS.map(layer => createLayer(skyHeight, pen => drawClouds(pen, layer))),
+        mist: createLayer(skyHeight, pen => drawClouds(pen, MIST)),
+        mirror: createLayer(skyHeight, () => {}), // filled again on every frame
+      };
+      lakeLayersSize = size;
+    }
+    return lakeLayers;
+  }
+
+  function drawLayer(layer, x = 0) {
+    ctx.drawImage(layer, x, 0, width, layer.height * (height / canvas.height));
+  }
+
+  function drawDrifting(layer, distance) {
+    const x = ((distance % width) + width) % width;
+    drawLayer(layer, x);
+    drawLayer(layer, x - width);
+  }
+
+  function drawBirds(time) {
+    // the first flock comes soon after the page has opened
+    const part = ((time + BIRD_ROUND * 0.1) % BIRD_ROUND) / BIRD_ROUND;
+    const leaderX = width * (1.15 - 1.5 * part);
+    const wing = height * 0.011;
+    ctx.strokeStyle = 'rgba(20, 16, 44, .85)';
+    ctx.lineWidth = Math.max(1.2, height * 0.0018);
+    BIRDS.forEach((bird, i) => {
+      // two arms of a V behind the leader
+      const place = Math.ceil(i / 2);
+      const arm = i % 2 ? 1 : -1;
+      const x = leaderX + place * wing * 3.4;
+      const y = height * (0.2 + 0.05 * Math.sin(part * 7)) + arm * place * wing * (1.1 + 0.5 * bird.row);
+      const lift = wing * 0.75 * Math.sin(time * 0.55 + bird.phase);
+      ctx.beginPath();
+      ctx.moveTo(x - wing, y - lift);
+      ctx.quadraticCurveTo(x - wing * 0.4, y - lift * 0.5 - wing * 0.15, x, y);
+      ctx.quadraticCurveTo(x + wing * 0.4, y - lift * 0.5 - wing * 0.15, x + wing, y - lift);
+      ctx.stroke();
+    });
+  }
+
+  function drawLakeSky(time, layers) {
+    const horizonY = horizonLine();
+    fillScreen(ctx.createLinearGradient(0, 0, 0, horizonY), SKY);
+    glow(SUN.x * width, SUN.y * height, height * 0.62, [
+      [0, 'rgba(255, 236, 190, .85)'],
+      [0.15, 'rgba(255, 200, 140, .45)'],
+      [0.5, 'rgba(255, 150, 120, .14)'],
+      [1, 'rgba(255, 140, 110, 0)'],
+    ]);
+    ctx.fillStyle = '#fff6da';
+    ctx.beginPath();
+    ctx.arc(SUN.x * width, SUN.y * height, height * 0.03, 0, FULL_CIRCLE);
+    ctx.fill();
+    layers.clouds.forEach((clouds, i) => drawDrifting(clouds, time * CLOUD_LAYERS[i].speed));
+    drawBirds(time);
+    drawLayer(layers.land);
+    drawDrifting(layers.mist, time * MIST.speed);
+  }
+
+  /* The water mirrors what is already drawn above it, in thin slices that sway from side to side */
+  function drawReflection(time, mirror) {
+    const scale = canvas.height / height;
+    const horizonY = Math.round(horizonLine() * scale);
+    const depthPixels = canvas.height - horizonY;
+    const sideways = canvas.width * 0.012; // a little wider than the screen, so no edge shows
+    // from a copy, as reading the canvas that is being drawn on is very slow
+    const mirrorPen = mirror.getContext('2d');
+    mirrorPen.setTransform(1, 0, 0, 1, 0, 0);
+    mirrorPen.drawImage(canvas, 0, 0);
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    for (let y = 0; y < depthPixels;) {
+      const depth = y / depthPixels;
+      const slice = Math.max(1, Math.round((1 + 3 * depth) * scale));
+      const near = Math.sqrt(depth); // the waves look closer to each other far away
+      const wave =
+        0.5 * Math.sin(70 * near - time * 0.16) +
+        0.35 * Math.sin(163 * near + time * 0.23) +
+        0.3 * Math.sin(31 * near + time * 0.07);
+      const shift = wave * sideways * 0.6 * (0.1 + 0.9 * depth);
+      const source = Math.max(0, horizonY - y - slice);
+      ctx.drawImage(
+        mirror,
+        0,
+        source,
+        canvas.width,
+        slice,
+        shift - sideways,
+        horizonY + y,
+        canvas.width + sideways * 2,
+        slice
+      );
+      y += slice;
+    }
+    ctx.restore();
+  }
+
+  function drawWaterLight(time) {
+    const horizonY = horizonLine();
+    const waterHeight = height - horizonY;
+    ctx.fillStyle = addStops(ctx.createLinearGradient(0, horizonY, 0, height), [
+      [0, 'rgba(40, 28, 80, .12)'],
+      [0.5, 'rgba(24, 20, 66, .4)'],
+      [1, 'rgba(10, 12, 40, .72)'],
+    ]);
+    ctx.fillRect(0, horizonY, width, waterHeight);
+    // the path of the sun glitters, wider towards the viewer
+    ctx.fillStyle = '#ffdca4';
     GLINTS.forEach(glint => {
-      // the path of the sun on the water gets wider towards the viewer
-      const depth = glint.y ** 1.4;
-      const spread = width * (0.025 + 0.11 * depth);
-      const length = width * (0.006 + 0.03 * depth);
-      ctx.globalAlpha = Math.max(0, 0.32 * Math.sin(time * 0.06 + glint.phase)) * (1 - 0.5 * depth);
+      const shine = Math.sin(time * glint.speed + glint.phase);
+      if (shine <= 0) return;
+      ctx.globalAlpha = 0.6 * shine * (1 - 0.55 * glint.depth);
       ctx.beginPath();
       ctx.ellipse(
-        sunX + glint.x * spread,
-        horizonY + 4 + depth * (height - horizonY),
-        length,
-        1 + 2 * depth,
+        width * (SUN.x + glint.x * (0.018 + 0.1 * glint.depth)),
+        horizonY + 3 + glint.depth * waterHeight,
+        width * (0.003 + 0.016 * glint.depth) * (0.5 + 0.5 * shine),
+        0.7 + 1.5 * glint.depth,
         0,
         0,
         FULL_CIRCLE
@@ -419,50 +751,108 @@
     ctx.globalAlpha = 1;
   }
 
-  function drawLake(time) {
-    const horizonY = horizonLine();
-    const sunX = width * 0.66;
-    const skyColours = [
-      [0, '#141a44'],
-      [0.45, '#5a3f86'],
-      [0.78, '#d0688a'],
-      [1, '#ffbf7a'],
-    ];
-    fillScreen(ctx.createLinearGradient(0, 0, 0, horizonY), skyColours);
-    glow(sunX, horizonY - height * 0.07, height * 0.6, [
-      [0, 'rgba(255, 246, 210, 1)'],
-      [0.05, 'rgba(255, 236, 180, .9)'],
-      [0.12, 'rgba(255, 200, 120, .4)'],
-      [1, 'rgba(255, 140, 100, 0)'],
-    ]);
-    SHORES.forEach(shore => drawShore(shore, -1));
-
-    // the water repeats the sky and the shores upside down, a little darker
-    ctx.save();
+  /* A rowing boat and someone fishing; one unit is the half length of the boat */
+  function traceBoat() {
     ctx.beginPath();
-    ctx.rect(0, horizonY, width, height - horizonY);
-    ctx.clip();
-    fillScreen(ctx.createLinearGradient(0, horizonY * 2, 0, horizonY), skyColours);
-    glow(sunX, horizonY + height * 0.07, height * 0.45, [
-      [0, 'rgba(255, 220, 160, .7)'],
-      [1, 'rgba(255, 140, 100, 0)'],
-    ]);
-    SHORES.forEach(shore => drawShore(shore, 1));
-    fillScreen(ctx.createLinearGradient(0, horizonY, 0, height), [
-      [0, 'rgba(24, 20, 60, .25)'],
-      [1, 'rgba(12, 12, 40, .7)'],
-    ]);
-    drawGlints(time, sunX);
-    ctx.restore();
+    ctx.moveTo(-1, -0.24);
+    ctx.quadraticCurveTo(0, -0.1, 1, -0.28);
+    ctx.quadraticCurveTo(0.8, 0.1, 0.5, 0.12);
+    ctx.lineTo(-0.62, 0.12);
+    ctx.quadraticCurveTo(-0.9, 0.05, -1, -0.24);
+    // body, head and hat
+    ctx.moveTo(0.02, -0.1);
+    ctx.quadraticCurveTo(0, -0.55, 0.2, -0.6);
+    ctx.quadraticCurveTo(0.42, -0.55, 0.42, -0.1);
+    ctx.closePath();
+    ctx.moveTo(0.31, -0.72);
+    ctx.arc(0.2, -0.72, 0.11, 0, FULL_CIRCLE);
+    ctx.moveTo(0.02, -0.76);
+    ctx.lineTo(0.38, -0.76);
+    ctx.lineTo(0.29, -0.88);
+    ctx.lineTo(0.11, -0.88);
+    ctx.closePath();
+    ctx.fill();
+    // the arm and the rod
+    ctx.beginPath();
+    ctx.moveTo(0.18, -0.44);
+    ctx.lineTo(-0.16, -0.36);
+    ctx.lineWidth = 0.09;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-0.1, -0.34);
+    ctx.quadraticCurveTo(-0.8, -0.85, -1.45, -0.92);
+    ctx.lineWidth = 0.025;
+    ctx.stroke();
+  }
+
+  function drawBoat(time) {
+    const size = height * 0.055;
+    const x = width * (0.9 + 0.012 * Math.sin(time * 0.006));
+    const y = height * 0.83;
+    const bob = size * 0.035 * Math.sin(time * 0.09);
+    const tilt = 0.022 * Math.sin(time * 0.07);
+    // rings spread from the float at the end of the line
+    const floatX = x - size * 1.45;
+    ctx.strokeStyle = '#ffdcb4';
+    ctx.lineWidth = 1;
+    [0, 0.5].forEach(offset => {
+      const ring = (time / 70 + offset) % 1;
+      ctx.globalAlpha = 0.4 * (1 - ring);
+      ctx.beginPath();
+      ctx.ellipse(
+        floatX,
+        y + size * 0.12,
+        size * (0.05 + 0.6 * ring),
+        size * (0.01 + 0.11 * ring),
+        0,
+        0,
+        FULL_CIRCLE
+      );
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 0.45;
+    ctx.beginPath();
+    ctx.moveTo(floatX, y + bob - size * 0.92);
+    ctx.lineTo(floatX, y + size * 0.12);
+    ctx.stroke();
+
+    const paint = (direction, alpha) => {
+      ctx.save();
+      ctx.translate(x, y + size * 0.1);
+      ctx.scale(size, size * direction);
+      ctx.translate(0, -0.1 + (bob / size) * direction);
+      ctx.rotate(tilt * direction);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = ctx.strokeStyle = '#0d0b1e';
+      traceBoat();
+      ctx.restore();
+    };
+    paint(-0.8, 0.4); // the reflection
+    paint(1, 1);
+    ctx.globalAlpha = 1;
+  }
+
+  function drawLake(time) {
+    const layers = getLakeLayers();
+    drawLakeSky(time, layers);
+    drawReflection(time, layers.mirror);
+    drawWaterLight(time);
+    drawBoat(time);
     shadeTop('8, 8, 30');
+  }
+
+  /* A whole pixel, or a thin line would show between the shore and the water */
+  function horizonLine() {
+    return Math.round(HORIZON * height);
   }
 
   /* ---------- choosing and showing ---------- */
 
   // the first one is the default; "edge" shows behind the page when it is scrolled past its end
   const WALLPAPERS = [
-    { id: 'waves', name: waveColours.name, edge: waveColours.edge, draw: drawWaves },
     { id: 'bubbles', name: 'Bubbles', edge: '#04203f', draw: drawBubbles },
+    { id: 'ember', name: 'Ember', edge: '#2a140a', draw: drawEmber },
+    { id: 'violet', name: 'Violet', edge: '#1a0d2e', draw: drawViolet },
     { id: 'meadow', name: 'Meadow', edge: '#12350c', draw: drawMeadow },
     { id: 'orbit', name: 'Orbit', edge: '#01030a', draw: drawOrbit },
     { id: 'lake', name: 'Summer night', edge: '#141a44', draw: drawLake },
