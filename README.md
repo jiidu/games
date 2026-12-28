@@ -26,3 +26,13 @@ This repository holds the page that lists the games. It is a single static page 
 The theme (dark or light) and the memory of the choices are in `js/settings.js`, and the wallpapers are drawn in `js/wallpaper.js`. Both files are the same in [jiidu/software](https://github.com/jiidu/software), so copy a change there too. To add one, write a function that draws it and add it to the `WALLPAPERS` list.
 
 To add a game, copy one `<article>` block in `index.html`, edit it, and put a 16:10 screenshot in `img/`. Add the game to the structured data and the descriptions in `<head>` too, and update the date in `sitemap.xml`.
+
+## Contributing
+
+Ideas, code and media are all welcome! I make my projects in the hope that others will enjoy them and find them useful too, so feel free to join in. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
+
+## License
+
+Copyright (C) 2026 JP Hakoluoto. The code of this page is free software, released under the [GNU General Public License version 3](LICENSE) or any later version.
+
+The screenshots in `img/` show the listed games and follow the licenses of those games.
