@@ -18,6 +18,7 @@ Free browser games by JP Hakoluoto (Jiidu), a game and software developer who va
 | [GnuHL](https://jiidu.github.io/gnuhl/) | Slow, heavy 2-on-2 open source hockey with pixel art. Early prototype | [jiidu/gnuhl](https://github.com/jiidu/gnuhl) |
 | [Spotti](https://jiidu.github.io/spotti/) | 3D skateboarding on one spot: ten stairs, a handrail and replays | [jiidu/spotti](https://github.com/jiidu/spotti) |
 | [ReTux-web](https://jiidu.github.io/retux-web/) | The open source penguin platformer by The Diligent Circle, ported to the browser | [jiidu/retux-web](https://github.com/jiidu/retux-web) |
+| [Jump n Bump Adventure](https://jiidu.github.io/jump-n-bump-adventure/) | A side-scrolling platformer based on the DOS classic Jump 'n Bump. Unofficial fan game, early alpha | [jiidu/jump-n-bump-adventure](https://github.com/jiidu/jump-n-bump-adventure) |
 
 ## About this repository
 
