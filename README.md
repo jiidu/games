@@ -4,6 +4,8 @@ Free browser games by JP Hakoluoto (Jiidu), a game and software developer who va
 
 👉 **[Play the games](https://jiidu.github.io/games/)**
 
+💾 See also: **[jiidusoft software](https://jiidu.github.io/software/)** ([source](https://github.com/jiidu/software))
+
 ## Games
 
 | Game | Description | Source |
