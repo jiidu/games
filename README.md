@@ -6,6 +6,8 @@ Free browser games by JP Hakoluoto (Jiidu), a game and software developer who va
 
 💾 **[My software](https://jiidu.github.io/software/)**
 
+![The page as a retro Linux desktop, with a window for each game](docs/screenshot.webp)
+
 ## Games
 
 | Game | Description | Source |
