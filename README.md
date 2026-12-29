@@ -19,8 +19,6 @@ Free browser games by JP Hakoluoto (Jiidu), a game and software developer who va
 | [Spotti](https://jiidu.github.io/spotti/) | 3D skateboarding on one spot: ten stairs, a handrail and replays | [jiidu/spotti](https://github.com/jiidu/spotti) |
 | [ReTux-web](https://jiidu.github.io/retux-web/) | The open source penguin platformer by The Diligent Circle, ported to the browser | [jiidu/retux-web](https://github.com/jiidu/retux-web) |
 
-The `software` folder on the desktop leads to [the software page](https://jiidu.github.io/software/).
-
 ## About this repository
 
 This repository holds the page that lists the games. It is a single static page with no build step: open `index.html` in a browser to see it.
