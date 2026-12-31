@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>JP Hakoluoto – Free Open Source Browser Games | jiidusoft</title>
-<meta name="description" content="Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D, ReTux and Jump 'n Bump. No install, just play.">
+<meta name="description" content="Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D, ReTux, Jump 'n Bump and shopping cart racing. No install, just play.">
 <meta name="author" content="JP Hakoluoto">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="author" href="https://github.com/jiidu">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="jiidusoft">
 <meta property="og:title" content="JP Hakoluoto – Free Open Source Browser Games | jiidusoft">
-<meta property="og:description" content="JP Hakoluoto makes free open source games you play right in your browser: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D, ReTux and Jump 'n Bump.">
+<meta property="og:description" content="JP Hakoluoto makes free open source games you play right in your browser: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D, ReTux, Jump 'n Bump and shopping cart racing.">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://jiidu.github.io/games/">
 <meta property="og:image" content="https://jiidu.github.io/games/og.png">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="jiidusoft by JP Hakoluoto: a retro Linux desktop with a window for each free browser game">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="JP Hakoluoto – Free Open Source Browser Games | jiidusoft">
-<meta name="twitter:description" content="JP Hakoluoto makes free open source games you play right in your browser: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D, ReTux and Jump 'n Bump.">
+<meta name="twitter:description" content="JP Hakoluoto makes free open source games you play right in your browser: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D, ReTux, Jump 'n Bump and shopping cart racing.">
 <meta name="twitter:image" content="https://jiidu.github.io/games/og.png">
 <meta name="twitter:image:alt" content="jiidusoft by JP Hakoluoto: a retro Linux desktop with a window for each free browser game">
 <script type="application/ld+json">
@@ -35,7 +35,7 @@
       "@id": "https://jiidu.github.io/games/#website",
       "name": "jiidusoft",
       "url": "https://jiidu.github.io/games/",
-      "description": "Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D, ReTux and Jump 'n Bump. No install, just play.",
+      "description": "Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D, ReTux, Jump 'n Bump and shopping cart racing. No install, just play.",
       "inLanguage": "en",
       "author": {
         "@id": "https://jiidu.github.io/games/#author"
@@ -74,7 +74,7 @@
       "@id": "https://jiidu.github.io/games/#page",
       "url": "https://jiidu.github.io/games/",
       "name": "JP Hakoluoto – Free Open Source Browser Games | jiidusoft",
-      "description": "Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D, ReTux and Jump 'n Bump. No install, just play.",
+      "description": "Free open source browser games by JP Hakoluoto: rally, skateboarding, hockey, chess, a nature quiz, archaeology, NetHack in 3D, ReTux, Jump 'n Bump and shopping cart racing. No install, just play.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://jiidu.github.io/games/#website"
@@ -86,7 +86,7 @@
       "mainEntity": {
         "@type": "ItemList",
         "name": "Free browser games",
-        "numberOfItems": 9,
+        "numberOfItems": 10,
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -316,6 +316,31 @@
                 "priceCurrency": "EUR"
               }
             }
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "item": {
+              "@type": "VideoGame",
+              "name": "TuxMart",
+              "url": "https://jiidu.github.io/TuxMart/",
+              "description": "Shopping cart racing in a four-storey mall. Follow the signs, grab the bargains and beat your rivals to the checkout.",
+              "image": "https://jiidu.github.io/games/img/tuxmart.webp",
+              "genre": "Racing",
+              "gamePlatform": "Web browser",
+              "applicationCategory": "Game",
+              "operatingSystem": "Any",
+              "isAccessibleForFree": true,
+              "sameAs": "https://github.com/jiidu/TuxMart",
+              "author": {
+                "@id": "https://jiidu.github.io/games/#author"
+              },
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "EUR"
+              }
+            }
           }
         ]
       },
@@ -410,11 +435,18 @@ a.icon { text-decoration: none; }
 .icon .dir::before { content: ""; position: absolute; left: -1px; bottom: 100%; width: 18px; height: 5px; background: #d99a2b; border: 1px solid #7a5210; border-bottom: 0; }
 
 /* Windows */
-.wins { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 18px; width: 100%; max-width: 105rem; margin: 0 auto; padding-top: 58px; align-content: start; align-items: start; --u: 16px; --ar: 16 / 9; }
+.wins { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 18px; width: 100%; max-width: 105rem; margin: 0 auto; padding-top: 58px; align-content: start; align-items: start; --u: 16px; --ar: 16 / 9; }
 .win { position: relative; background: var(--win); display: flex; flex-direction: column; min-width: 0;
   border: 2px solid; border-color: var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi);
   box-shadow: 1px 1px 0 var(--outline), 8px 10px 0 rgba(0, 0, 0, .35); }
 .win[hidden] { display: none; }
+/* Like on a real desktop, some windows are wider, sit lower and lie partly on the one to their left.
+   Lower by more than a title bar, so that the buttons of the window below stay in reach. */
+@media (min-width: 900px) and (min-height: 681px) {
+  .wins:not(.free) .readme { grid-row: span 2; }
+  .wins:not(.free) .win:is(:nth-child(3), :nth-child(5), :nth-child(9), :nth-child(11)) { margin: 34px 0 0 -28px; z-index: 1; }
+  .wins:not(.free) .win:is(:nth-child(4), :nth-child(8)) { margin-top: 6px; }
+}
 .wins.free .win { position: absolute; margin: 0; }
 .win.max { position: fixed !important; left: 0 !important; top: 0 !important; width: 100% !important; height: calc(100dvh - var(--task)); z-index: 900 !important; }
 .win.max .body { overflow: auto; }
@@ -663,6 +695,20 @@ Powered by GitHub and Cloudflare.
           </div>
         </div>
       </article>
+      <article class="win" id="w-tuxmart" data-title="TuxMart" aria-labelledby="h-tuxmart">
+        <div class="bar"><span class="t">tuxmart &mdash; ~/games</span><span class="ctl"><button type="button" data-act="min" aria-label="Minimise">_</button><button type="button" data-act="max" aria-label="Maximise">&#9633;</button><button type="button" data-act="close" aria-label="Close">&times;</button></span></div>
+        <div class="body">
+          <a class="shot" href="https://jiidu.github.io/TuxMart/" target="_blank" rel="noopener" aria-label="Play TuxMart">
+            <img src="img/tuxmart.webp" alt="Tux and three rivals pushing shopping carts past a fountain between a jungle and a Paris themed bakery in TuxMart" width="960" height="600">
+          </a>
+          <div class="title-row"><h2 id="h-tuxmart">TuxMart</h2><span class="badge">NEW</span></div>
+          <p>Shopping cart racing in a four-storey mall. Follow the signs, grab the bargains and beat your rivals to the checkout. For one or two players, with keyboard or gamepad.</p>
+          <div class="row">
+            <a class="btn play" href="https://jiidu.github.io/TuxMart/" target="_blank" rel="noopener" aria-label="Play TuxMart">./play</a>
+            <a class="btn" href="https://github.com/jiidu/TuxMart" target="_blank" rel="noopener" aria-label="TuxMart source code">git clone</a>
+          </div>
+        </div>
+      </article>
   </main>
 </div>
 
@@ -679,6 +725,7 @@ Powered by GitHub and Cloudflare.
         <li><a href="https://jiidu.github.io/spotti/" target="_blank" rel="noopener" role="menuitem">Spotti</a></li>
         <li><a href="https://jiidu.github.io/retux-web/" target="_blank" rel="noopener" role="menuitem">ReTux-web</a></li>
         <li><a href="https://jiidu.github.io/jump-n-bump-adventure/" target="_blank" rel="noopener" role="menuitem">Jump n Bump Adventure</a></li>
+        <li><a href="https://jiidu.github.io/TuxMart/" target="_blank" rel="noopener" role="menuitem">TuxMart</a></li>
     <li role="presentation"><hr></li>
     <li><a href="https://jiidu.github.io/software/" role="menuitem">software/</a></li>
     <li><button type="button" role="menuitem" data-win="w-readme">README.txt</button></li>
@@ -690,7 +737,7 @@ Powered by GitHub and Cloudflare.
     <li class="head" id="wallpaper-menu" role="presentation">Wallpaper</li>
   </ul>
   <div class="tasks" id="tasks"></div>
-  <div class="tray"><button type="button" class="ti" id="next-theme" aria-label="Switch between the dark and light theme"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2zM8 4H5v1H4v6h1v1h3z"/></svg></button><button type="button" class="ti" id="next-wallpaper" aria-label="Next wallpaper"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 2h14v12H1zM2 3v10h12V3z"/><rect x="10" y="4" width="2" height="2" fill="#d9c25a"/><path fill="#4fd869" d="M3 12V9h1V8h1V7h1v1h1v1h1v1h1V9h2v1h1v1h1v1z"/></svg></button><a class="ti" href="https://github.com/jiidu" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="3" y="1" width="3" height="3"/><rect x="4" y="4" width="1" height="8"/><rect x="3" y="12" width="3" height="3"/><rect x="10" y="3" width="3" height="3"/><rect x="11" y="6" width="1" height="3"/><rect x="5" y="9" width="7" height="1"/></svg></a><a class="ti" href="https://www.cloudflare.com" target="_blank" rel="noopener" title="Served by Cloudflare" aria-label="Served by Cloudflare"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#f38020"><rect x="6" y="3" width="4" height="1"/><rect x="5" y="4" width="6" height="2"/><rect x="10" y="5" width="3" height="1"/><rect x="3" y="6" width="11" height="1"/><rect x="2" y="7" width="13" height="3"/><rect x="3" y="10" width="11" height="1"/><rect x="10" y="8" width="4" height="2" fill="#faae40"/></svg></a><span class="v">v1.11.1</span><time id="clock"></time></div>
+  <div class="tray"><button type="button" class="ti" id="next-theme" aria-label="Switch between the dark and light theme"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2zM8 4H5v1H4v6h1v1h3z"/></svg></button><button type="button" class="ti" id="next-wallpaper" aria-label="Next wallpaper"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 2h14v12H1zM2 3v10h12V3z"/><rect x="10" y="4" width="2" height="2" fill="#d9c25a"/><path fill="#4fd869" d="M3 12V9h1V8h1V7h1v1h1v1h1v1h1V9h2v1h1v1h1v1z"/></svg></button><a class="ti" href="https://github.com/jiidu" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="3" y="1" width="3" height="3"/><rect x="4" y="4" width="1" height="8"/><rect x="3" y="12" width="3" height="3"/><rect x="10" y="3" width="3" height="3"/><rect x="11" y="6" width="1" height="3"/><rect x="5" y="9" width="7" height="1"/></svg></a><a class="ti" href="https://www.cloudflare.com" target="_blank" rel="noopener" title="Served by Cloudflare" aria-label="Served by Cloudflare"><svg viewBox="0 0 16 16" aria-hidden="true" fill="#f38020"><rect x="6" y="3" width="4" height="1"/><rect x="5" y="4" width="6" height="2"/><rect x="10" y="5" width="3" height="1"/><rect x="3" y="6" width="11" height="1"/><rect x="2" y="7" width="13" height="3"/><rect x="3" y="10" width="11" height="1"/><rect x="10" y="8" width="4" height="2" fill="#faae40"/></svg></a><span class="v">v1.12.0</span><time id="clock"></time></div>
 </div>
 
 <script>
