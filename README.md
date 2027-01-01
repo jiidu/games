@@ -15,7 +15,7 @@ Free browser games by JP Hakoluoto (Jiidu), a game and software developer who va
 | [Sisu Rally](https://sisurally.net) | Finnish rally through forest stages | [jiidu/sisurally](https://github.com/jiidu/sisurally) |
 | [LibreWild](https://librewild.org) | An open source nature quiz with real photos and recordings | [jiidu/librewild](https://github.com/jiidu/librewild) |
 | [Arkeol](https://jiidu.github.io/arkeol/) | An archaeology game inspired by Spelunky and Minecraft | [jiidu/arkeol](https://github.com/jiidu/arkeol) |
-| [LokiChess](https://lokichess.com) | Chess with a few twists, with Stockfish analysis | [jiidu/lokichess](https://github.com/jiidu/lokichess) |
+| [LokiChess](https://lokichess.com) | Chess against a Stockfish AI or a friend, with a coach | [jiidu/lokichess](https://github.com/jiidu/lokichess) |
 | [NetHack 4D](https://jiidu.github.io/nethack-4d/) | NetHack in 3D, on its way to real time. Early work in progress | [jiidu/nethack-4d](https://github.com/jiidu/nethack-4d) |
 | [GnuHL](https://jiidu.github.io/gnuhl/) | Slow, heavy 2-on-2 open source hockey with pixel art. Early prototype | [jiidu/gnuhl](https://github.com/jiidu/gnuhl) |
 | [Spotti](https://jiidu.github.io/spotti/) | 3D skateboarding on one spot: ten stairs, a handrail and replays | [jiidu/spotti](https://github.com/jiidu/spotti) |
